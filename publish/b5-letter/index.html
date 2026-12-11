@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="claude:search" content="Hebrew landing page for one-on-one football coaching for children aged 6 to 14, building self-confidence, mental tools and emotional regulation. Parents read about the method, the process and the coach, use a plan picker to get a recommended package, and contact the coach on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTRAONE · רן עזרא יצחק · אימון כדורגל אישי לילדים</title>
+<meta name="description" content="אימון כדורגל אישי, אחד על אחד, שבונה לילד ביטחון עצמי, כלים מנטליים וויסות רגשי. גילאי 6 עד 14.">
+<meta property="og:title" content="XTRAONE · אימון כדורגל אישי לילדים">
+<meta property="og:description" content="ביטחון עצמי, כלים מנטליים וויסות רגשי, דרך כדורגל. עם רן עזרא יצחק.">
+<meta property="og:image" content="assets/ran_highfive_sq.jpg">
+<meta name="theme-color" content="#F7941D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip;font-kerning:normal}
+h1,h2,h3{line-height:1.15;text-wrap:balance;font-weight:700}
+p,li,blockquote{text-wrap:pretty}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:24px}
+h2.sub{margin-top:72px;font-size:clamp(24px,2.8vw,32px)}
+.lead{margin:-12px 0 22px;opacity:.8}
+.bar{position:sticky;top:0;z-index:10}
+.bar .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.bar nav{display:flex;gap:24px;margin-inline-start:auto;font-size:16px}
+.bar nav a{text-decoration:none}
+.logo{display:inline-flex;align-items:center;direction:ltr;text-decoration:none;font-size:26px;line-height:1;font-weight:800}
+.logo svg{height:1.25em;width:auto;display:block}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:999px;font-size:18px;line-height:1.2}
+.btn.small{padding:9px 18px;font-size:15px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #F7941D;outline-offset:3px}
+.greet{display:inline-block;font-weight:700;margin-bottom:14px}
+.amt{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block}
+.amt small{font-size:.55em;margin-left:2px;vertical-align:.15em}
+/* signs: toggles */
+.signs ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px;max-width:900px}
+.sign{cursor:pointer;border:2px solid currentColor;background:transparent;border-radius:999px;padding:10px 20px;font-size:17px;text-align:start;line-height:1.35;min-height:44px}
+.sign[aria-pressed=true]{background:#F7941D;border-color:#F7941D;color:#111}
+.sign[aria-pressed=true]::before{content:"✓ "}
+.signs .after{margin-top:26px;max-width:680px;font-weight:500}
+/* pillars + session flow */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pillar p{margin-top:8px}
+.flow{list-style:none;display:flex;gap:6px}
+.flow li{flex:var(--w) 1 0}
+.flow .seg{display:block;height:18px;border-radius:4px;margin-bottom:14px}
+.flow h3{font-size:19px}
+.flow p{font-size:15.5px;margin-top:4px;opacity:.8;padding-inline-end:10px}
+/* steps */
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:st}
+.steps li{counter-increment:st;position:relative}
+.steps .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.steps p{font-size:16px;margin-top:6px}
+/* coach */
+.coach .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:center}
+.coach img{width:240px;height:240px;object-fit:cover}
+.coach p{max-width:620px}
+.creds{list-style:none;margin-top:18px;display:grid;gap:6px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.quote.placeholder{border:2px dashed currentColor;opacity:.6;padding:22px;font-size:16px;border-radius:8px}
+.quote figcaption{margin-top:10px;font-size:14px}
+/* prices */
+.quiz{margin:30px 0 8px}
+.quiz #quiz-q{font-weight:700;margin-bottom:10px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:10px}
+.quiz button{font-size:16px;background:transparent;border:2px solid currentColor;border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.quiz button:hover,.quiz button[aria-pressed=true]{background:#F7941D;border-color:#F7941D;color:#111}
+.quiz .rec{min-height:1.7em;margin-top:12px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px;align-items:stretch}
+.tier{position:relative;padding:28px 24px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.tier:focus{outline:none}
+.tier .n b{display:block;font-size:72px;line-height:.9}
+.tier .n span{font-size:15px}
+.tier h3{margin-top:12px;font-size:24px}
+.tier .body p{font-size:16px;margin:6px 0 18px}
+.tier .cost{margin-top:auto}
+.tier .amt{font-size:36px;font-weight:800}
+.tier .per{font-size:14px;opacity:.8}
+.tier.chosen{transform:translateY(-6px);box-shadow:0 0 0 4px #F7941D,0 18px 36px rgba(0,0,0,.2)}
+.badge{position:absolute;top:-14px;inset-inline-start:24px;padding:4px 14px;font-size:14px;font-weight:700;z-index:2}
+.pick{display:block;margin-top:18px;text-align:center;font-weight:700;font-size:15px;padding:11px 12px;border:2px solid currentColor;border-radius:999px;text-decoration:none}
+.pick:hover{background:#F7941D;border-color:#F7941D;color:#111}
+.prices .fine{margin-top:24px;font-size:14px;opacity:.8}
+/* faq */
+.faq details{padding:18px 0;max-width:800px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:1.3em;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:8px;max-width:700px}
+.final{text-align:center}
+.final .mk{display:block;width:84px;height:84px;margin:0 auto 22px}
+.final p{margin:0 auto 28px;max-width:540px}
+.final .tel{margin-top:20px;font-size:17px}
+.final .tel a{font-weight:700;text-decoration:none;white-space:nowrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px 24px;font-size:15px}
+.dock{display:none}
+@media (max-width:860px){
+  body{font-size:17px}
+  section{padding:68px 0}
+  .bar nav{display:none}
+  .bar .btn.small{margin-inline-start:auto}
+  .pillars,.quotes,.tiers{grid-template-columns:minmax(0,1fr)}
+  .steps ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .flow{flex-direction:column;gap:18px}
+  .flow li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:14px}
+  .flow .seg{grid-row:span 2;width:14px;height:auto;margin:0}
+  .coach .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+  .coach img{width:150px;height:150px}
+  .tier.star{order:-1}
+  .dock{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:20;text-align:center;font-weight:800;padding:15px;border-radius:14px;background:#25D366;color:#06260f;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(150%);transition:transform .3s}
+  .dock.show{transform:none}
+  footer{padding-bottom:84px}
+}
+@media (max-width:480px){.steps ol{grid-template-columns:minmax(0,1fr)}h2{font-size:30px}}
+
+
+body{background:#F4F4F1;color:#111111;font-family:Rubik,sans-serif;font-size:19px;line-height:1.75}
+main{max-width:860px;margin:36px auto 56px;background:#fff;border-top:10px solid #F7941D;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 60px rgba(17,17,17,.12)}
+main .wrap{max-width:none;padding:0 clamp(22px,6vw,72px)}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.3;font-weight:800}
+h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+h3{font-weight:700}
+.bar{background:#fff;border-bottom:1px solid #E8E8E4}
+.btn{background:#111111;color:#fff;border-radius:8px;font-weight:700}
+.bar .btn{background:#F7941D;color:#111111}
+section{padding:64px 0}
+section+section{border-top:1px solid #EEEEEA}
+.hero{padding-top:48px}
+.head{display:flex;align-items:center;gap:16px;font-family:Rubik;font-size:15px;color:#6b6b66;line-height:1.4}
+.head b{display:block;color:#111111;font-size:17px}
+.portrait{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.greet{display:table;margin-top:28px;color:#6b6b66;font-weight:500;font-size:17px;border-bottom:2px solid #111111;padding-bottom:2px}
+.hi{font:800 30px/1.1 Rubik;color:#D86F00;margin:30px 0 12px}
+.lede{margin:20px 0 30px;color:#4a4a46}
+.wide{margin-top:48px;position:relative}
+.wide img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.wide::before,.wide::after{content:"";position:absolute;top:-12px;width:110px;height:30px;background:rgba(247,148,29,.55);z-index:1}
+.wide::before{right:24px;transform:rotate(4deg)}.wide::after{left:24px;transform:rotate(-5deg)}
+.wide figcaption{font-size:16px;color:#6b6b66;margin-top:10px}
+.lead{color:#6b6b66;font-size:16px}
+.sign{border-color:#D4D4CE;font-size:16px}
+.sign[aria-pressed=true]{background:#FFF3E3;border-color:#F7941D;color:#111}
+.signs .after{font-size:20px;font-weight:700;line-height:1.45;color:#D86F00}
+.pillars{grid-template-columns:minmax(0,1fr);gap:16px}
+.pillar{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:baseline}
+.pillar h3{font-size:24px;font-weight:800;color:#D86F00}
+.pillar p{margin:0;color:#4a4a46}
+.flow{gap:4px}
+.flow .seg{height:10px;border-radius:0;background:#111111}
+.flow li:nth-child(2) .seg{background:#D86F00}.flow li:nth-child(3) .seg{background:#F7941D}.flow li:nth-child(4) .seg{background:#D4D4CE}
+.flow h3{font-size:18px}
+.flow p{font-size:15px}
+.steps ol{grid-template-columns:minmax(0,1fr);gap:18px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
+.steps li>*{grid-column:2}
+.steps li::before{content:counter(st) ".";grid-column:1;grid-row:1/4;font-weight:900;font-size:30px;line-height:1.1}
+.steps li.done h3,.steps li.done p{text-decoration:line-through;text-decoration-color:#D86F00;text-decoration-thickness:2px;color:#8a8a84}
+.steps .tag{justify-self:start;background:#FFF3E3;color:#8A4A00;padding:2px 10px}
+.steps p{color:#4a4a46}
+.coach .wrap{grid-template-columns:150px minmax(0,1fr)}
+.coach img{width:150px;height:150px;border-radius:50%}
+.coach p,.creds{color:#4a4a46}
+.quotes{grid-template-columns:minmax(0,1fr)}
+.quote.placeholder{border-color:#9a9a94;border-radius:2px}
+/* prices: a menu with dotted leaders */
+.tiers{grid-template-columns:minmax(0,1fr);gap:0;margin-top:16px}
+.tier{display:grid;grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:22px 0;border-bottom:1px solid #E8E8E4}
+.tier .n{grid-column:1;line-height:1.2}
+.tier .n b{font-size:38px;font-weight:900;line-height:1}
+.tier .n span{font-size:13px;color:#6b6b66}
+.tier .body{grid-column:2}
+.tier h3{margin:0;font-size:24px;display:flex;align-items:baseline;gap:10px}
+.tier h3::after{content:"";flex:1;border-bottom:2px dotted #BDBDB6;transform:translateY(-6px)}
+.tier .body p{margin:4px 0 0;color:#6b6b66;font-size:17px}
+.tier .cost{grid-column:3;text-align:left}
+.tier .amt{font-size:30px;font-weight:900}
+.tier .pick{font-size:13px;padding:6px 14px;margin-top:10px}
+.tier.chosen{transform:none;box-shadow:none;background:linear-gradient(90deg,transparent,#FFF3E3 20%,#FFF3E3 80%,transparent)}
+.tier .pen{display:none}
+.tier.star{margin-top:34px}
+.tier.star .pen{display:block;position:absolute;top:-10px;bottom:-6px;right:-26px;left:-40px;width:calc(100% + 66px);height:calc(100% + 16px);pointer-events:none;overflow:visible}
+.pen path{fill:none;stroke:#D86F00;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease-in-out}
+.tier.star.drawn .pen path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.pen path{stroke-dashoffset:0}}
+.badge{top:-30px;left:0;inset-inline-start:auto;background:none;padding:0;font-size:15px;font-weight:700;color:#8A4A00}
+.badge::after{content:", ההמלצה שלי לרוב הילדים"}
+.quiz button{border-color:#D4D4CE}
+.faq details{border-bottom:1px solid #E8E8E4}
+.faq summary{font-size:19px}
+.faq details p{color:#4a4a46}
+.final h2{font-size:clamp(32px,4vw,44px);font-weight:800;color:#111}
+.final .wrap::after{content:"שלכם, רן";display:block;font:800 26px/1 Rubik;color:#D86F00;margin-top:36px}
+footer{color:#6b6b66}
+@media (max-width:860px){main{margin:0;box-shadow:none}body{font-size:18px}.pillar{grid-template-columns:minmax(0,1fr);gap:2px}.coach .wrap{grid-template-columns:minmax(0,1fr)}
+ .tier{grid-template-columns:48px minmax(0,1fr)}.tier .cost{grid-column:2;text-align:start;margin-top:8px}.tier h3::after{display:none}
+ .tier.star .pen{right:-10px;left:-8px;width:calc(100% + 18px)}.hi{font-size:26px}.badge{font-size:14px}}
+
+</style>
+</head>
+<body class="b5-letter">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7941D"/><path d="M12 6.8l4.2 3-1.6 5h-5.2l-1.6-5z" fill="currentColor"/><path d="M12 1v5.8M16.2 9.8l5.6-1.6M14.6 14.8l3.4 5M9.4 14.8l-3.4 5M7.8 9.8L2.2 8.2" stroke="currentColor" stroke-width="1.3"/></symbol></svg>
+<header class="bar"><div class="wrap"><a class="logo" href="#top" aria-label="XTRAONE"><svg viewBox="-4 14 526.2 94" aria-hidden="true" focusable="false"><g transform="translate(0 16.65) scale(0.8820)"><g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" stroke="currentColor"/><path d="M42 38L54 30V70" style="stroke:var(--logo-accent,#F7941D)"/></g></g><g transform="translate(118.20 0)"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 46.5L46.5 93.5M46.5 46.5L6.5 93.5M73.5 28V82Q73.5 93.5 85.5 93.5H90.5M65.5 46.5H91.5M110.5 46.5V93.5M110.5 68Q110.5 46.5 134.5 46.5M200.5 70.0A23.5 23.5 0 1 0 153.5 70.0A23.5 23.5 0 1 0 200.5 70.0M200.5 46.5V93.5M285.5 46.5V93.5M285.5 93.5V70.0A21 23.5 0 0 1 327.5 70.0V93.5M347.5 70.0H393.5A23.5 23.5 0 1 0 386.5 87"/><path d="M266.5 70.0A23.5 23.5 0 1 0 219.5 70.0A23.5 23.5 0 1 0 266.5 70.0" style="stroke:var(--logo-accent,#F7941D)"/></g></g></svg></a><nav><a href="#method">איך אני עובד</a><a href="#coach">עליי</a><a href="#prices">מסלולים</a><a href="#faq">שאלות</a></nav><a class="btn small" data-wa href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">וואטסאפ</a></div></header>
+<main id="top">
+
+<section class="hero"><div class="wrap">
+  <div class="head"><img class="portrait" src="assets/ran_face.jpg" alt="רן עזרא יצחק" width="400" height="400"><div><b>רן עזרא יצחק</b><span>אימון כדורגל אישי לילדים</span></div></div>
+  <span class="greet" hidden></span>
+  <p class="hi">שלום, אני רן.</p>
+  <h1>אני מאמן ילדים בכדורגל, אחד על אחד. אבל מה שאני באמת בונה זה ילד שמאמין בעצמו.</h1>
+  <p class="lede">ביטחון עצמי, כלים מנטליים וויסות רגשי. הכדור הוא הכלי, והמגרש הוא המקום שבו ילדים בגילאי 6 עד 14 לומדים את הדברים האלה הכי טבעי.</p>
+  <a class="btn" data-wa href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">לקבוע מפגש היכרות</a>
+  <figure class="wide"><img src="assets/ran_highfive.jpg" alt="רן עזרא יצחק עם ילד במגרש, כף יד לכף יד" width="946" height="1258"><figcaption>כף יד לכף יד, אחרי תרגיל שהצליח</figcaption></figure>
+</div></section>
+
+<section class="signs"><div class="wrap">
+  <h2>אולי אתם מזהים את זה</h2>
+  <p class="lead">סמנו מה שמתאים לילד, וזה יצורף להודעה שתשלחו לי.</p>
+  <ul><li><button type="button" class="sign" aria-pressed="false">מוותר מהר כשמשהו לא מצליח</button></li><li><button type="button" class="sign" aria-pressed="false">נלחץ דווקא במשחקים ובמבחנים</button></li><li><button type="button" class="sign" aria-pressed="false">כועס על עצמו אחרי כל טעות</button></li><li><button type="button" class="sign" aria-pressed="false">מאבד עניין כי לא מקבל מספיק דקות</button></li><li><button type="button" class="sign" aria-pressed="false">מתבייש לנסות מול אחרים</button></li><li><button type="button" class="sign" aria-pressed="false">מתקשה להתרכז לאורך זמן</button></li></ul>
+  <p class="after" aria-live="polite">אלה לא בעיות של כדורגל. אלה רגעים שבהם ילד צריך כלים, והמגרש הוא המקום הכי טבעי ללמוד אותם.</p>
+</div></section>
+<section class="method" id="method"><div class="wrap">
+  <h2>על מה אני עובד עם הילד</h2>
+  <div class="pillars"><div class="pillar"><h3>מקצועי</h3><p>טכניקה, שליטה בכדור וקבלת החלטות. כשהילד מרגיש שהוא באמת משתפר, הביטחון בא אחרי.</p></div><div class="pillar"><h3>מנטלי</h3><p>נשימה, מיקוד ודיבור פנימי. כלים פשוטים שהוא לומד במגרש ולוקח איתו לכיתה.</p></div><div class="pillar"><h3>רגשי</h3><p>מה עושים עם טעות, תסכול ולחץ. ויסות רגשי שנבנה מפגש אחרי מפגש.</p></div></div>
+  <h2 class="sub">ככה נראה מפגש</h2>
+  <ol class="flow"><li style="--w:26"><span class="seg" aria-hidden="true"></span><h3>חימום וטכניקה</h3><p>כדור, שליטה וקבלת החלטות</p></li><li style="--w:24"><span class="seg" aria-hidden="true"></span><h3>תרגול מנטלי</h3><p>נשימה, מיקוד ודיבור פנימי</p></li><li style="--w:34"><span class="seg" aria-hidden="true"></span><h3>משחק ותרגילי הצלחה</h3><p>מצבים שבהם הוא מצליח, ומרגיש את זה</p></li><li style="--w:16"><span class="seg" aria-hidden="true"></span><h3>שיחה קצרה</h3><p>מה למדנו היום ומה לוקחים הביתה</p></li></ol>
+</div></section>
+<section class="steps"><div class="wrap">
+  <h2>איפה אנחנו עומדים</h2>
+  <ol><li class="done"><span class=tag>✓ כבר עשינו</span><h3>דיברנו בטלפון</h3><p>סיפרתם לי על הילד, ואני סיפרתי איך אני עובד.</p></li><li class="next"><span class=tag>השלב הבא</span><h3>מפגש היכרות</h3><p>אני מכיר את הילד במגרש, מעריך איפה הוא עומד ומגדיר איתו מטרות. 250 ₪, מקוזז מהתהליך.</p></li><li class=""><h3>תהליך אישי</h3><p>10, 15 או 20 מפגשים, אחד על אחד, במגרש או ליד הבית.</p></li><li class=""><h3>סיכום איתכם</h3><p>מה השתנה, מה הילד לוקח הלאה ואיך ממשיכים לתמוך בבית.</p></li></ol>
+</div></section>
+<section class="coach" id="coach"><div class="wrap">
+  <img src="assets/ran_face.jpg" alt="רן עזרא יצחק" width="400" height="400" loading="lazy">
+  <div>
+    <h2>קצת עליי</h2>
+    <p>אני רן, בן 27, מאמן כדורגל ומחנך. כבר יותר מחמש שנים אני מאמן ילדים ונוער, ואני מאמין שכל ילד יכול להשתפר באחוז אחד בכל מפגש. האחוזים האלה מצטברים לביטחון אמיתי, במגרש ומחוצה לו.</p>
+    <ul class="creds"><li>תואר ראשון בחינוך עם התמחות בספורט</li><li>מאמן מוסמך UEFA C</li><li>מעל 5 שנות ניסיון עם ילדים ונוער</li></ul>
+  </div>
+</div></section>
+<section class="proof"><div class="wrap">
+  <h2>מה ההורים אומרים</h2>
+  <div class="quotes"><figure class="quote placeholder"><blockquote>מקום להמלצה של הורה. ציטוט קצר עם שם פרטי וגיל הילד.</blockquote><figcaption>[שם ההורה], [אמא/אבא] של [שם], [גיל]</figcaption></figure><figure class="quote placeholder"><blockquote>מקום להמלצה של הורה. ציטוט קצר עם שם פרטי וגיל הילד.</blockquote><figcaption>[שם ההורה], [אמא/אבא] של [שם], [גיל]</figcaption></figure><figure class="quote placeholder"><blockquote>מקום להמלצה של הורה. ציטוט קצר עם שם פרטי וגיל הילד.</blockquote><figcaption>[שם ההורה], [אמא/אבא] של [שם], [גיל]</figcaption></figure></div>
+</div></section>
+<section class="prices" id="prices"><div class="wrap">
+  <h2>האפשרויות</h2>
+  <p class="start">מתחילים במפגש היכרות ב-<bdi>₪250</bdi>. הסכום מקוזז מכל תהליך שתבחרו.</p>
+  <div class="quiz" role="group" aria-labelledby="quiz-q">
+    <p id="quiz-q">מה הכי חשוב לכם עכשיו?</p>
+    <div class="opts"><button type="button" data-rec="10" aria-pressed="false">להתחיל ולבנות ביטחון בסיסי</button><button type="button" data-rec="15" aria-pressed="false">שהכלים יהפכו להרגל אצלו</button><button type="button" data-rec="20" aria-pressed="false">ליווי צמוד לאורך כל העונה</button></div>
+    <p class="rec" aria-live="polite"></p>
+  </div>
+  <div class="tiers"><div class="tier" data-n="10" tabindex="-1"><div class="n"><b>10</b><span>מפגשים</span></div><div class="body"><h3>בניית יסודות</h3><p>ביטחון בסיסי, הרגלי אימון וכלים ראשונים.</p></div><div class="cost"><span class="amt"><small>₪</small>2,600</span><div class="per"><bdi>₪260</bdi> למפגש</div><a class="pick" data-plan="בניית יסודות (10 מפגשים)" href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">אני רוצה את המסלול הזה</a></div><svg class="pen" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M560 18 C 470 2, 150 0, 52 16 C 8 24, 2 112, 46 130 C 170 152, 470 146, 566 126 C 604 116, 602 40, 528 10"/></svg></div><div class="tier star" data-n="15" tabindex="-1"><span class=badge>הכי נבחר</span><div class="n"><b>15</b><span>מפגשים</span></div><div class="body"><h3>תהליך התפתחות</h3><p>הזמן שלוקח לכלים להפוך לטבע. כולל שיחת עדכון באמצע.</p></div><div class="cost"><span class="amt"><small>₪</small>3,450</span><div class="per"><bdi>₪230</bdi> למפגש</div><a class="pick" data-plan="תהליך התפתחות (15 מפגשים)" href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">אני רוצה את המסלול הזה</a></div><svg class="pen" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M560 18 C 470 2, 150 0, 52 16 C 8 24, 2 112, 46 130 C 170 152, 470 146, 566 126 C 604 116, 602 40, 528 10"/></svg></div><div class="tier" data-n="20" tabindex="-1"><div class="n"><b>20</b><span>מפגשים</span></div><div class="body"><h3>תהליך עומק</h3><p>ליווי לאורך עונה, מפגש הדרכה להורים במתנה וסיכום כתוב.</p></div><div class="cost"><span class="amt"><small>₪</small>4,200</span><div class="per"><bdi>₪210</bdi> למפגש</div><a class="pick" data-plan="תהליך עומק (20 מפגשים)" href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">אני רוצה את המסלול הזה</a></div><svg class="pen" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M560 18 C 470 2, 150 0, 52 16 C 8 24, 2 112, 46 130 C 170 152, 470 146, 566 126 C 604 116, 602 40, 528 10"/></svg></div></div>
+  <p class="fine">אפשר לפרוס עד 12 תשלומים. התהליך משולם מראש. התנאים המלאים נשלחים עם ההרשמה.</p>
+</div></section>
+<section class="faq" id="faq"><div class="wrap">
+  <h2>שאלות שהורים שואלים אותי</h2>
+  <details><summary>הילד שלי לא שחקן טוב במיוחד. זה מתאים לו?</summary><p>בהחלט. אני לא מחפש כישרון, אני עובד עם הילד מהנקודה שבה הוא נמצא. חלק מהילדים שאני מאמן לא משחקים בקבוצה בכלל.</p></details><details><summary>לאילו גילאים זה מתאים?</summary><p>לילדים בגילאי 6 עד 14.</p></details><details><summary>איפה מתאמנים?</summary><p>במגרש כדורגל, ואפשר גם לידכם בבית בתיאום מראש.</p></details><details><summary>כמה זמן נמשך מפגש?</summary><p>[לאשר עם רן: 45 או 60 דקות]</p></details><details><summary>זה טיפול רגשי?</summary><p>לא. זה אימון חינוכי וספורטיבי שמשלב כלים מנטליים ורגשיים. אם אראה שהילד צריך ליווי טיפולי, אגיד לכם את זה בכנות.</p></details><details><summary>אפשר לשלם בתשלומים?</summary><p>כן, אפשר לפרוס עד 12 תשלומים.</p></details><details><summary>מה אם צריך לבטל מפגש?</summary><p>אפשר לשנות מועד עד 24 שעות לפני המפגש, בלי עלות.</p></details>
+</div></section>
+<section class="final"><div class="wrap">
+  <svg class="mk" viewBox="-8 -8 116 116" aria-hidden="true" focusable="false"><g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" stroke="currentColor"/><path d="M42 38L54 30V70" style="stroke:var(--logo-accent,#F7941D)"/></g></svg>
+  <h2>אשמח להכיר את הילד שלכם</h2>
+  <p>שלחו לי הודעה ונמצא מועד שמתאים לכם. אני עונה עוד היום.</p>
+  <a class="btn" data-wa href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">לקבוע מפגש היכרות בוואטסאפ</a>
+  <p class="tel">או בטלפון: <a href="tel:+972533434416" dir="ltr">053-3434416</a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top" aria-label="XTRAONE"><svg viewBox="-4 14 526.2 94" aria-hidden="true" focusable="false"><g transform="translate(0 16.65) scale(0.8820)"><g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" stroke="currentColor"/><path d="M42 38L54 30V70" style="stroke:var(--logo-accent,#F7941D)"/></g></g><g transform="translate(118.20 0)"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 46.5L46.5 93.5M46.5 46.5L6.5 93.5M73.5 28V82Q73.5 93.5 85.5 93.5H90.5M65.5 46.5H91.5M110.5 46.5V93.5M110.5 68Q110.5 46.5 134.5 46.5M200.5 70.0A23.5 23.5 0 1 0 153.5 70.0A23.5 23.5 0 1 0 200.5 70.0M200.5 46.5V93.5M285.5 46.5V93.5M285.5 93.5V70.0A21 23.5 0 0 1 327.5 70.0V93.5M347.5 70.0H393.5A23.5 23.5 0 1 0 386.5 87"/><path d="M266.5 70.0A23.5 23.5 0 1 0 219.5 70.0A23.5 23.5 0 1 0 266.5 70.0" style="stroke:var(--logo-accent,#F7941D)"/></g></g></svg></a><span>אחוז אחד טוב יותר, בכל מפגש.</span></div></footer>
+<a class="dock" data-wa href="https://wa.me/972533434416?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%9E%D7%A4%D7%92%D7%A9%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA">לקבוע מפגש היכרות</a>
+<script>
+{
+  const WHY = {"10": "בניית יסודות, 10 מפגשים. מספיק כדי להתחיל לראות שינוי ולבנות הרגלי אימון.", "15": "תהליך התפתחות, 15 מפגשים. זה הזמן שלוקח לכלים להפוך לטבע, ולכן רוב ההורים בוחרים בו.", "20": "תהליך עומק, 20 מפגשים. ליווי לאורך עונה, כולל מפגש הדרכה להורים וסיכום כתוב."}, WA = 'https://wa.me/972533434416';
+  const S = {name: '', plan: '', signs: []};
+  try {
+    const q = new URLSearchParams(location.search).get('name');
+    const h = decodeURIComponent(location.hash.slice(1));
+    const n = (q || h || '').replace(/[-_]/g, ' ').trim();
+    if (n && n.length < 30 && !document.getElementById(n) && !/^[a-z]+$/.test(n)) S.name = n;
+  } catch (e) {}
+  const msg = () => {
+    let t = 'היי רן, ' + (S.name ? `כאן ההורים של ${S.name}. ` : '');
+    t += S.plan ? `נשמח לקבוע מפגש היכרות, ומתעניינים במסלול ${S.plan}.` : 'נשמח לקבוע מפגש היכרות.';
+    if (S.signs.length) t += ` מה שמוכר לנו: ${S.signs.join(', ')}.`;
+    return WA + '?text=' + encodeURIComponent(t);
+  };
+  const sync = () => document.querySelectorAll('[data-wa]').forEach(a => a.href = msg());
+  document.querySelectorAll('[data-wa], .pick').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  if (S.name) document.querySelectorAll('.greet').forEach(g => { g.textContent = `להורים של ${S.name}`; g.hidden = false; });
+
+  document.querySelectorAll('.sign').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    S.signs = [...document.querySelectorAll('.sign[aria-pressed=true]')].map(x => x.textContent);
+    const after = document.querySelector('.signs .after');
+    after.dataset.n = S.signs.length;
+    after.textContent = S.signs.length
+      ? `סימנתם ${S.signs.length}. על בדיוק הדברים האלה אני עובד עם ילדים, והם יצורפו להודעה שלכם.`
+      : 'אלה לא בעיות של כדורגל. אלה רגעים שבהם ילד צריך כלים, והמגרש הוא המקום הכי טבעי ללמוד אותם.';
+    sync();
+  }));
+
+  const tiers = [...document.querySelectorAll('.tier')];
+  const rec = document.querySelector('.quiz .rec');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const choose = (n, scroll) => {
+    tiers.forEach(t => t.classList.toggle('chosen', t.dataset.n == n));
+    const t = tiers.find(t => t.dataset.n == n);
+    S.plan = t.querySelector('.pick').dataset.plan;
+    document.querySelectorAll('.quiz button').forEach(x => x.setAttribute('aria-pressed', x.dataset.rec == n));
+    rec.textContent = 'ההמלצה שלי: ' + WHY[n];
+    sync();
+    document.dispatchEvent(new CustomEvent('plan', {detail: +n}));
+    if (scroll) { t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); t.focus({preventScroll: true}); }
+  };
+  window.choosePlan = choose;
+  document.querySelectorAll('.quiz button').forEach(b => b.addEventListener('click', () => choose(b.dataset.rec, true)));
+  document.querySelectorAll('.pick').forEach(a => {
+    a.addEventListener('click', () => { choose(a.closest('.tier').dataset.n, false); a.href = msg(); });
+  });
+
+  const hero = document.querySelector('.hero'), dock = document.querySelector('.dock');
+  const io = new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting));
+  io.observe(hero);
+  sync();
+}
+
+
+{
+  const star = document.querySelector('.tier.star');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { star.classList.add('drawn'); o.disconnect(); } }), {threshold: .6}).observe(star);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTRAONE · מחירון · כרטיסים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--g1:#111111;--g2:#171717;--white:#FFFFFF;--ink:#111111;--orange:#F7941D;--muted:#5c5c57}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000}
+  .page{width:540px;height:1075px;margin:0 auto;position:relative;overflow:hidden;font-family:Rubik,sans-serif;color:var(--white);
+    background:repeating-linear-gradient(180deg,var(--g1) 0 70px,var(--g2) 70px 140px)}
+  .page::before{content:"";position:absolute;left:50%;bottom:-210px;width:300px;height:300px;margin-left:-150px;border:3px solid rgba(255,255,255,.28);border-radius:50%}
+  header{position:relative;padding:28px 28px 0;display:flex;justify-content:space-between;align-items:center}
+  .logo{display:flex;align-items:center;font:800 27px/1 Rubik;letter-spacing:-.4px;direction:ltr}
+  .logo svg{width:22px;height:22px;margin:0 1px}
+  .tag{font-size:14px;opacity:.85}
+  h1{position:relative;font:800 42px/1.1 Rubik;padding:26px 28px 0}
+  .lede{position:relative;padding:10px 28px 0;font-size:17px;line-height:1.5;max-width:470px;opacity:.92}
+
+  .tickets{padding:22px 22px 0;display:grid;gap:16px}
+  .t{--bg:var(--white);display:grid;grid-template-columns:112px 1fr;min-height:150px;color:var(--ink);position:relative;
+     filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+  .t > div{background:var(--bg)}
+  /* perforation notches: cut circles on the seam */
+  .stub{border-radius:12px 0 0 12px;border-radius:0 12px 12px 0;
+        -webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom left;
+        -webkit-mask-size:100% 51%;-webkit-mask-repeat:no-repeat;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2.5px dashed rgba(17,17,17,.3);padding:12px 6px}
+  .main{border-radius:12px 0 0 12px;
+        -webkit-mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom right;
+        -webkit-mask-size:100% 51%;-webkit-mask-repeat:no-repeat;padding:16px 20px 14px 18px;display:flex;flex-direction:column;justify-content:center}
+  .stub .n{font:900 56px/.9 Rubik;letter-spacing:-2px}
+  .stub .u{font:700 14px/1 Rubik;margin-top:4px}
+  .stub .bar{width:72px;height:18px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px);opacity:.75}
+  .main .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .main h3{font:800 22px/1.15 Rubik}
+  .main p{font-size:14.5px;line-height:1.4;margin-top:5px;color:var(--muted)}
+  .amt{font:800 30px/1 Rubik;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .amt small{font-size:.6em;margin-left:1px}
+  .per{font-size:13px;color:var(--muted);text-align:left;margin-top:3px;font-weight:600}
+  .fields{display:flex;gap:16px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+  .fields b{color:var(--ink);font-weight:700}
+  .t.star{--bg:var(--orange)}
+  .t.star .main p,.t.star .per,.t.star .fields{color:#3b2405}
+  .stamp{position:absolute;left:14px;top:-13px;z-index:2;background:var(--ink);color:var(--white);font:800 14px/1 Rubik;padding:7px 12px 6px;border-radius:4px;transform:rotate(-3deg)}
+  .t.small{min-height:0}
+  .t.small .stub .n{font-size:30px}
+  .t.small .main{padding:12px 20px 12px 18px}
+
+  .cta{margin:24px 22px 0;background:var(--orange);color:var(--ink);border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+  .cta b{font:800 19px/1.25 Rubik}
+  .cta .tel{font:900 26px Rubik;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+  .fine{padding:14px 30px 0;font-size:12.5px;line-height:1.5;text-align:center;opacity:.85}
+.logo svg{width:auto!important;height:30px!important;margin:0!important;transform:none!important;display:block}.tel{white-space:nowrap}</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo" role="img" aria-label="XTRAONE"><svg viewBox="-4 14 526.2 94" aria-hidden="true" focusable="false"><g transform="translate(0 16.65) scale(0.8820)"><g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" stroke="currentColor"/><path d="M42 38L54 30V70" style="stroke:var(--logo-accent,#F7941D)"/></g></g><g transform="translate(118.20 0)"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 46.5L46.5 93.5M46.5 46.5L6.5 93.5M73.5 28V82Q73.5 93.5 85.5 93.5H90.5M65.5 46.5H91.5M110.5 46.5V93.5M110.5 68Q110.5 46.5 134.5 46.5M200.5 70.0A23.5 23.5 0 1 0 153.5 70.0A23.5 23.5 0 1 0 200.5 70.0M200.5 46.5V93.5M285.5 46.5V93.5M285.5 93.5V70.0A21 23.5 0 0 1 327.5 70.0V93.5M347.5 70.0H393.5A23.5 23.5 0 1 0 386.5 87"/><path d="M266.5 70.0A23.5 23.5 0 1 0 219.5 70.0A23.5 23.5 0 1 0 266.5 70.0" style="stroke:var(--logo-accent,#F7941D)"/></g></g></svg></div>
+    <div class="tag">אחוז אחד טוב יותר.</div>
+  </header>
+  <h1>בחרו את הכרטיס<br>של הילד שלכם</h1>
+  <p class="lede">אימון כדורגל אישי, אחד על אחד, שבונה ביטחון עצמי, כלים מנטליים וויסות רגשי. לגילאי 6 עד 14, עם רן עזרא יצחק.</p>
+
+  <div class="tickets">
+    <div class="t small">
+      <div class="stub"><div class="n">1</div><div class="u">מפגש</div></div>
+      <div class="main">
+        <div class="top"><h3>מפגש היכרות</h3><div class="amt"><small>₪</small>250</div></div>
+        <p>הערכה מקצועית ורגשית והגדרת מטרות. הסכום מקוזז מכל תהליך שתבחרו.</p>
+      </div>
+    </div>
+
+    <div class="t">
+      <div class="stub"><div class="n">10</div><div class="u">מפגשים</div><div class="bar"></div></div>
+      <div class="main">
+        <div class="top"><h3>בניית יסודות</h3><div><div class="amt"><small>₪</small>2,600</div><div class="per"><bdi>₪260</bdi> למפגש</div></div></div>
+        <p>ביטחון בסיסי, הרגלי אימון וכלים ראשונים להתמודדות עם טעויות ותסכול.</p>
+        <div class="fields"><span>כולל: <b>שיחת סיכום עם ההורים</b></span></div>
+      </div>
+    </div>
+
+    <div class="t star">
+      <span class="stamp">הכי נבחר</span>
+      <div class="stub"><div class="n">15</div><div class="u">מפגשים</div><div class="bar"></div></div>
+      <div class="main">
+        <div class="top"><h3>תהליך התפתחות</h3><div><div class="amt"><small>₪</small>3,450</div><div class="per"><bdi>₪230</bdi> למפגש</div></div></div>
+        <p>הזמן שלוקח להרגל להפוך לטבע. כלים מנטליים שהילד לוקח למשחק, לכיתה ולבית.</p>
+        <div class="fields"><span>כולל: <b>שיחת עדכון באמצע ושיחת סיכום</b></span></div>
+      </div>
+    </div>
+
+    <div class="t">
+      <div class="stub"><div class="n">20</div><div class="u">מפגשים</div><div class="bar"></div></div>
+      <div class="main">
+        <div class="top"><h3>תהליך עומק</h3><div><div class="amt"><small>₪</small>4,200</div><div class="per"><bdi>₪210</bdi> למפגש</div></div></div>
+        <p>ליווי לאורך עונה שלמה, עד שהכלים הופכים להרגל קבוע.</p>
+        <div class="fields"><span>כולל: <b>מפגש הדרכה להורים במתנה וסיכום כתוב</b></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta"><b>בחרתם כרטיס?<br>שלחו לרן בוואטסאפ</b><span class="tel">053-3434416</span></div>
+  <p class="fine">אפשר לפרוס עד 12 תשלומים. התהליך משולם מראש, ואפשר לשנות מועד עד 24 שעות לפני המפגש.<br>רן עזרא יצחק: תואר בחינוך עם התמחות בספורט, מאמן UEFA C</p>
+</div>
+</body>
+</html>

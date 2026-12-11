@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTRAONE · ספר מותג</title>
+<meta name="claude:search" content="Brand guide for XTRAONE, one-on-one football coaching for kids. The chosen logo is a ring with a flagged number one inside. Covers logo versions, clear space, minimum size, colours, Hebrew typography in Rubik, misuse examples and ready applications: Instagram posts and story, business card, kids' sticker and T-shirts, with downloads.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, sporty, sure of itself. IDEA the ring and the 1 are the whole system: circles frame things, the 1 marks what matters.
+   COLOUR orange #F7941D, ink #111, white, tint #FFF3E3. TYPE Rubik only: its rounded corners match the logo's round strokes.
+   LAYOUT one long page, right-aligned Hebrew, each section answers one question Ran or a printer will ask. */
+*{box-sizing:border-box;margin:0;min-width:0}
+body{font:18px/1.7 Rubik,Arial,sans-serif;color:#111111;background:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid #F7941D;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,20px)}
+.hero{background:#111111;color:#fff;padding:72px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.hero h1{font-size:clamp(56px,9vw,112px);line-height:.95;font-weight:800}
+.hero p{text-wrap:pretty;font-size:clamp(20px,2.2vw,26px);line-height:1.45;margin-top:22px;color:#d9d9d9;max-width:520px}
+.hero p b{color:#F7941D;font-weight:700}
+.draw{width:min(38vw,340px)}
+.draw circle,.draw path{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.draw circle{stroke:#fff;stroke-dasharray:239;stroke-dashoffset:239;animation:d 1s .2s cubic-bezier(.6,0,.2,1) forwards;transform:rotate(-90deg);transform-origin:50px 50px}
+.draw path{stroke:#F7941D;stroke-dasharray:55;stroke-dashoffset:55;animation:d .5s 1.15s ease-out forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.draw circle,.draw path{animation:none;stroke-dashoffset:0}}
+section{padding:72px 0;border-bottom:1px solid #eee}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;font-weight:800;margin-bottom:10px}
+.lead{color:#555;max-width:640px;margin-bottom:32px}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.logos figure{border-radius:20px;display:grid;place-items:center;padding:40px 28px 54px;position:relative;min-height:230px;background:#F4F4F1}
+.logos figure.wide{grid-column:span 2}
+.logos figcaption,.apps figcaption,.shirts figcaption,.dont figcaption{font-size:14px;color:#6b6b66;text-align:center}
+.logos figcaption{position:absolute;bottom:16px;inset-inline:16px}
+.logos .dk{background:#111111}.logos .dk figcaption{color:#9a9a94}.logos .or{background:#F7941D}.logos .or figcaption{color:#5a3a0c}
+.logos img{max-width:100%}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rule{background:#F4F4F1;border-radius:20px;padding:30px}
+.rule h3{font-size:22px;margin-bottom:4px}.rule p{color:#555;font-size:16px}
+.space{display:grid;place-items:center;margin-top:22px;background:#fff;border-radius:14px;padding:26px}
+.space div{outline:2px dashed #F7941D;outline-offset:0;padding:34px;background:repeating-linear-gradient(45deg,#FFF3E3 0 6px,#fff 6px 12px)}
+.space img{display:block;width:260px;background:#fff}
+.sizes{display:flex;align-items:flex-end;gap:26px;margin-top:22px;flex-wrap:wrap}
+.sizes span{display:grid;justify-items:center;gap:6px;font-size:13px;color:#6b6b66}
+.colors{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px}
+.sw{border-radius:20px;padding:22px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px}
+.sw b{font-size:22px;display:block}
+.note{margin-top:18px;background:#FFF3E3;border-radius:16px;padding:18px 22px;max-width:760px;font-size:16px}
+.type{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.spec{border-top:2px solid #111111}
+.spec div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #e5e5e0;align-items:baseline}
+.spec small{color:#6b6b66;font-size:13px}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:start}
+.apps figure{display:grid;gap:10px}
+.apps img{width:100%;border-radius:14px;box-shadow:0 1px 0 #e5e5e0,0 12px 30px -18px rgba(0,0,0,.35)}
+.apps .post{grid-column:span 2}.apps .story{grid-column:span 2;grid-row:span 2}.apps .card{grid-column:span 2}
+.apps .stk img{box-shadow:none;border-radius:50%}
+.shirts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.shirts figure{background:#F4F4F1;border-radius:20px;padding:24px 24px 18px;display:grid;gap:8px}
+.shirts svg{width:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.dont{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dont figure{display:grid;gap:10px}
+.dont .t{aspect-ratio:1;border-radius:20px;background:#F4F4F1;display:grid;place-items:center;overflow:hidden;position:relative}
+.dont .t::after{content:"";position:absolute;top:12px;inset-inline-start:12px;width:30px;height:30px;border-radius:50%;background:#D93025 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.dont img{width:52%}
+.dl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dl a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#F4F4F1;border-radius:14px;padding:14px 18px;font-weight:500}
+.dl a:hover{background:#FFF3E3}
+.dl small{font-size:12px;font-weight:700;background:#111111;color:#fff;border-radius:999px;padding:2px 9px}
+footer{padding:40px 0 70px;color:#6b6b66;font-size:15px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.draw{width:200px;order:-1}
+ .logos,.shirts{grid-template-columns:repeat(2,minmax(0,1fr))}.colors,.dont{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rules,.type{grid-template-columns:1fr}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .apps .post,.apps .story,.apps .card{grid-column:span 2;grid-row:auto}}
+@media (max-width:560px){.logos,.shirts{grid-template-columns:1fr}.logos figure.wide{grid-column:auto}}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+  <div><h1>האחד</h1>
+  <p>ילד אחד. מאמן אחד. <b>אחוז אחד טוב יותר בכל מפגש.</b><br>זה ספר המותג של XTRAONE: איך הלוגו נראה, איפה שמים אותו, ומה כבר מוכן לשימוש.</p></div>
+  <svg class="draw" viewBox="0 0 100 100" role="img" aria-label="הסמל של XTRAONE: טבעת ובתוכה הספרה 1"><circle cx="50" cy="50" r="38"/><path d="M42 38L54 30V70"/></svg>
+</div></header>
+
+<section><div class="wrap">
+  <h2>הלוגו</h2>
+  <p class="lead">הטבעת היא ה-O של xtraONE. ה-1 בתוכה הוא הילד: מרכז תשומת הלב, כמו במפגש. כשיש מקום, משתמשים בלוגו האופקי. כשהמקום צר או ריבועי, משתמשים בלוגו המוערם או בסמל לבד.</p>
+  <div class="logos">
+    <figure class="wide"><img src="svg/horizontal.svg" alt="לוגו אופקי" style="width:440px"><figcaption>אופקי, הגרסה הראשית</figcaption></figure>
+    <figure><img src="svg/stacked.svg" alt="לוגו מוערם" style="width:200px"><figcaption>מוערם</figcaption></figure>
+    <figure class="dk"><img src="svg/mark-white-orange.svg" alt="סמל על רקע כהה" style="width:130px"><figcaption>סמל, על כהה</figcaption></figure>
+    <figure class="dk wide"><img src="svg/horizontal-white.svg" alt="לוגו אופקי לבן" style="width:440px"><figcaption>אופקי, על כהה</figcaption></figure>
+    <figure class="or wide"><img src="svg/horizontal-on-orange.svg" alt="לוגו אופקי על כתום" style="width:440px"><figcaption>על כתום: ה-1 וה-O הופכים ללבנים</figcaption></figure>
+    <figure><img src="svg/horizontal-black.svg" alt="לוגו בשחור בלבד" style="width:260px"><figcaption>צבע אחד, לחותמת, פקס או רקמה זולה</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>מקום וגודל</h2>
+  <p class="lead">לוגו צפוף נראה זול. שני כללים פשוטים שומרים עליו נקי גם כשמישהו אחר מעצב את הפלייר.</p>
+  <div class="rules">
+    <div class="rule"><h3>שוליים</h3><p>משאירים מסביב ללוגו מקום ריק בגובה חצי מהטבעת, מכל הצדדים. שום טקסט או תמונה לא נכנסים לשטח המקווקו.</p>
+      <div class="space"><div><img src="svg/horizontal.svg" alt="הלוגו עם שטח השוליים מסביבו"></div></div></div>
+    <div class="rule"><h3>גודל מינימלי</h3><p>הסמל קריא עד 16 פיקסלים, אז הוא מתאים גם לאייקון של אתר. הלוגו האופקי לא יורד מתחת ל-100 פיקסלים רוחב (25 מ"מ בדפוס).</p>
+      <div class="sizes"><span><img src="svg/mark.svg" width="96" alt="">96</span><span><img src="svg/mark.svg" width="48" alt="">48</span><span><img src="svg/mark.svg" width="24" alt="">24</span><span><img src="svg/mark.svg" width="16" alt="">16</span><span><img src="svg/horizontal.svg" width="100" alt="">100</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>צבעים</h2>
+  <p class="lead">שלושה צבעים, ועוד גוון בהיר לרקעים. הכתום הוא הקול של המותג, אז לא מוסיפים לידו צבעים חזקים אחרים.</p>
+  <div class="colors">
+    <div class="sw" style="background:#F7941D"><b>כתום XTRAONE</b><bdi>#F7941D</bdi><bdi>CMYK 0 47 95 0</bdi></div>
+    <div class="sw" style="background:#111111;color:#fff"><b>שחור</b><bdi>#111111</bdi></div>
+    <div class="sw" style="background:#fff;box-shadow:inset 0 0 0 1px #ddd"><b>לבן</b><bdi>#FFFFFF</bdi></div>
+    <div class="sw" style="background:#FFF3E3"><b>כתום בהיר</b><bdi>#FFF3E3</bdi> לרקעים</div>
+  </div>
+  <p class="note"><b>טקסט על כתום כותבים תמיד בשחור.</b> לבן על כתום לא קריא מספיק לטקסט רגיל (ניגודיות 2.3:1), ולכן לבן על כתום מופיע רק באלמנטים גדולים כמו ה-1 שבסמל. שחור על כתום עובר בקלות (8.3:1).</p>
+</div></section>
+
+<section><div class="wrap type">
+  <div><h2>גופן</h2>
+  <p class="lead">Rubik, בכל המשקלים, לעברית ולאנגלית. הפינות המעוגלות שלו ממשיכות את הקווים העגולים של הלוגו, והוא חינמי ב-Google Fonts, אז אפשר להשתמש בו בכל מקום: אתר, Canva, וורד.</p>
+  <p style="font-size:44px;font-weight:800;line-height:1.1">כל ילד יכול להשתפר.</p>
+  <p style="font-size:22px;font-weight:500;margin-top:10px">מפגש אישי כל שבוע, מאמן אחד, ועבודה על מה שבאמת חשוב לילד.</p>
+  <p style="color:#555;margin-top:10px">טקסט רגיל נכתב במשקל 400, בגודל 16 עד 18, ומיושר לימין.</p></div>
+  <div class="spec">
+    <div><small>כותרת ראשית</small><span style="font-weight:800;font-size:28px">Rubik 800</span></div>
+    <div><small>כותרת משנה</small><span style="font-weight:500;font-size:22px">Rubik 500</span></div>
+    <div><small>טקסט</small><span>Rubik 400</span></div>
+    <div><small>מחיר ומספרים</small><span style="font-weight:800;font-size:28px;color:#F7941D">₪2,600</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>מוכן לשימוש</h2>
+  <p class="lead">כל הקבצים כאן בגודל אמיתי, להורדה בסוף העמוד. הסטורי והפוסטים נכנסים כמו שהם לאינסטגרם ולסטטוס בוואטסאפ.</p>
+  <div class="apps">
+    <figure class="story"><img src="png/ig-story.png" alt="סטורי: ילד אחד, מאמן אחד, אחוז אחד טוב יותר, ומפגש היכרות ב-250 שקל"><figcaption>סטורי וסטטוס, 1080×1920</figcaption></figure>
+    <figure class="post"><img src="png/ig-post.png" alt="פוסט כתום: אחוז אחד טוב יותר בכל מפגש"><figcaption>פוסט, 1080×1080</figcaption></figure>
+    <figure class="post"><img src="png/ig-offer.png" alt="פוסט כהה: מפגש היכרות ב-250 שקל"><figcaption>פוסט מפגש היכרות</figcaption></figure>
+    <figure class="card"><img src="png/card-front.png" alt="כרטיס ביקור, חזית כתומה עם הלוגו"><figcaption>כרטיס ביקור, חזית (85×55 מ"מ)</figcaption></figure>
+    <figure class="card"><img src="png/card-back.png" alt="כרטיס ביקור, גב עם שם וטלפון"><figcaption>כרטיס ביקור, גב</figcaption></figure>
+  </div>
+  <div class="shirts"><figure><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M38 14L58 6Q70 16 82 6L102 14L118 40L100 50L96 42V114H44V42L40 50L22 40Z" fill="#111111" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M58 6Q70 16 82 6" fill="none" stroke="#F7941D" stroke-width="3"/><image href="svg/mark-white-orange.svg" x="76" y="25" width="17" height="17"/></svg><figcaption>חולצת מאמן, מקדימה</figcaption></figure><figure><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M38 14L58 6Q70 16 82 6L102 14L118 40L100 50L96 42V114H44V42L40 50L22 40Z" fill="#111111" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><image href="svg/wordmark-white.svg" x="50" y="20" width="40" height="10"/><image href="svg/mark-white-orange.svg" x="46" y="36" width="48" height="48"/></svg><figcaption>חולצת מאמן, מאחור: ה-1 הוא מספר החולצה</figcaption></figure><figure><svg viewBox="0 0 140 120" aria-hidden="true"><path d="M38 14L58 6Q70 16 82 6L102 14L118 40L100 50L96 42V114H44V42L40 50L22 40Z" fill="#F7941D" stroke="#d07a10" stroke-width="1.5" stroke-linejoin="round"/><image href="svg/horizontal-on-orange.svg" x="42" y="48" width="56" height="17"/></svg><figcaption>חולצת ילד, מתנה בחבילת 20 מפגשים</figcaption></figure></div>
+  <div class="rules" style="margin-top:14px">
+    <div class="rule" style="display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center"><img class="stk" src="png/sticker.png" alt="מדבקה עגולה: השתפרתי היום באחוז אחד" style="width:150px;border-radius:50%">
+      <div><h3>מדבקה לסוף מפגש</h3><p>הילד מקבל מדבקה אחרי כל מפגש. זה הופך את "אחוז אחד" למשהו שאפשר לאסוף, וההורים רואים את זה על המקרר.</p></div></div>
+    <div class="rule" style="display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center"><img src="png/avatar.png" alt="תמונת פרופיל עגולה עם הסמל" style="width:110px;border-radius:50%">
+      <div><h3>פרופיל וואטסאפ</h3><p>הסמל על כתום, ממורכז כך שגם החיתוך העגול של וואטסאפ לא נוגע בטבעת.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>מה לא עושים</h2>
+  <p class="lead">ארבע טעויות שחוזרות כשמעצבים בלי ספר מותג.</p>
+  <div class="dont">
+    <figure><div class="t"><img src="svg/mark.svg" alt="" style="transform:scaleX(1.45)"></div><figcaption>לא מותחים ולא מכווצים</figcaption></figure>
+    <figure><div class="t"><img src="svg/mark.svg" alt="" style="transform:rotate(-24deg)"></div><figcaption>לא מסובבים</figcaption></figure>
+    <figure><div class="t"><img src="svg/mark.svg" alt="" style="filter:hue-rotate(190deg) saturate(1.6)"></div><figcaption>לא מחליפים צבעים</figcaption></figure>
+    <figure><div class="t" style="background:url(img/photo.jpg) center/cover"><img src="svg/horizontal.svg" alt="" style="width:80%"></div><figcaption>לא שמים על תמונה עמוסה</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>הורדות</h2>
+  <p class="lead">קבצי SVG מתאימים לדפוס, לרקמה ולאתר בכל גודל. קבצי PNG מתאימים לוואטסאפ ולאינסטגרם.</p>
+  <ul class="dl"><li><a href="svg/horizontal.svg" download>לוגו אופקי<small>SVG</small></a></li><li><a href="svg/stacked.svg" download>לוגו מוערם<small>SVG</small></a></li><li><a href="svg/mark.svg" download>סמל בלבד<small>SVG</small></a></li><li><a href="svg/horizontal-white.svg" download>לבן, לרקע כהה<small>SVG</small></a></li><li><a href="svg/horizontal-on-orange.svg" download>על כתום<small>SVG</small></a></li><li><a href="svg/horizontal-black.svg" download>שחור בלבד<small>SVG</small></a></li><li><a href="png/avatar.png" download>תמונת פרופיל לוואטסאפ<small>PNG</small></a></li><li><a href="png/ig-post.png" download>פוסט לאינסטגרם<small>PNG</small></a></li><li><a href="png/ig-offer.png" download>פוסט מפגש היכרות<small>PNG</small></a></li><li><a href="png/ig-story.png" download>סטורי<small>PNG</small></a></li><li><a href="png/card-front.png" download>כרטיס ביקור, חזית<small>PNG</small></a></li><li><a href="png/card-back.png" download>כרטיס ביקור, גב<small>PNG</small></a></li><li><a href="png/sticker.png" download>מדבקה לילדים<small>PNG</small></a></li></ul>
+</div></section>
+<footer><div class="wrap">XTRAONE · אימון כדורגל אישי לילדים · <bdi>053-3434416</bdi></div></footer>
+<script>
+// Inside claude.ai a plain download link does nothing, so saves go through the downloads capability there.
+// Opened as a local file, window.claude is absent and the links download normally.
+(function () {
+  if (!window.claude || !window.claude.use) return;
+  var dl = null;
+  window.claude.use("downloads").then(function (d) { dl = d; }).catch(function () {});
+  document.querySelector(".dl").addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a || !dl) return;
+    e.preventDefault();
+    var href = a.getAttribute("href");
+    fetch(href).then(function (r) { return r.blob(); }).then(function (b) {
+      return dl.save({ filename: "xtraone-" + href.split("/").pop(), data: b });
+    }).catch(function () {});
+  });
+})();
+</script>
+</body></html>

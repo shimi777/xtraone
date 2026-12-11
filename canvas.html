@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTRAONE · קנבס השיווק והאסטרטגיה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E1013;
+  --surface: #16191F;
+  --surface-2: #1E222A;
+  --surface-3: #262B35;
+  --border: rgba(255,255,255,.09);
+  --border-hi: rgba(247,148,29,.45);
+  --text: #F5F6F8;
+  --muted: #9BA1AE;
+  --orange: #F7941D;
+  --orange-soft: rgba(247,148,29,.14);
+  --orange-glow: rgba(247,148,29,.28);
+  --green: #25D366;
+  --green-soft: rgba(37,211,102,.14);
+  --blue: #38BDF8;
+  --blue-soft: rgba(56,189,248,.14);
+  --purple: #A78BFA;
+  --purple-soft: rgba(167,139,250,.14);
+  --red: #FB7185;
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+button, input, textarea, select { font-family: inherit; }
+a { color: inherit; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* ── Topbar ── */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(14,16,19,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: 1360px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { height: 22px; width: auto; color: var(--text); }
+.brand-pill {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--orange-soft); color: var(--orange); border: 1px solid var(--border-hi);
+}
+.tabs {
+  display: flex; gap: 6px; overflow-x: auto; max-width: 100%;
+  padding: 4px; background: var(--surface); border-radius: 999px; border: 1px solid var(--border);
+}
+.tab {
+  padding: 8px 15px; border-radius: 999px; border: 0;
+  background: transparent; color: var(--muted);
+  font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  transition: all .16s;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { background: var(--orange); color: #0E1013; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  text-decoration: none; cursor: pointer; transition: all .16s;
+}
+.btn:hover { border-color: var(--orange); color: var(--orange); }
+.btn.primary { background: var(--orange); border-color: var(--orange); color: #0E1013; }
+.btn.primary:hover { background: #E48312; border-color: #E48312; color: #0E1013; }
+.btn.wa { background: var(--green); border-color: var(--green); color: #052612; }
+.btn.wa:hover { background: #1EBE5D; color: #052612; }
+
+/* ── Main Shell ── */
+.shell { max-width: 1360px; margin: 0 auto; padding: 24px 20px 64px; }
+.panel { display: none; animation: fadeIn .22s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.panel-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-bottom: 22px;
+}
+.panel-head h1 { font-size: clamp(22px, 3vw, 32px); font-weight: 900; line-height: 1.15; }
+.panel-head p { color: var(--muted); font-size: 15px; max-width: 680px; margin-top: 4px; }
+
+/* ── KPI Strip ── */
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+.kpi span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.kpi strong { display: block; font-size: 26px; font-weight: 900; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi small { font-size: 12px; color: var(--orange); font-weight: 600; }
+
+/* ── PANEL 1: INTERACTIVE FUNNEL CANVAS ── */
+.funnel-board {
+  display: grid; grid-template-columns: 1.45fr .95fr; gap: 20px; align-items: start;
+}
+.nodes-wrap {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; position: relative;
+}
+.nodes-track { display: grid; gap: 12px; }
+.node {
+  background: var(--surface-2); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 16px 18px; cursor: pointer;
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center;
+  transition: all .18s; position: relative; text-align: right; color: var(--text); width: 100%;
+}
+.node:hover { border-color: rgba(247,148,29,.5); transform: translateX(-3px); }
+.node.selected {
+  border-color: var(--orange); background: linear-gradient(135deg, rgba(247,148,29,.14), var(--surface-2) 60%);
+  box-shadow: 0 10px 28px rgba(0,0,0,.35);
+}
+.node-ico {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  font-size: 20px; background: var(--surface-3);
+}
+.node.selected .node-ico { background: var(--orange); color: #0E1013; }
+.node h3 { font-size: 16px; font-weight: 800; }
+.node p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.node-tag {
+  font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); white-space: nowrap;
+}
+.node.selected .node-tag { background: var(--orange-soft); color: var(--orange); }
+.arrow-sep { text-align: center; color: var(--muted); font-size: 14px; line-height: 1; opacity: .55; }
+
+.inspector {
+  background: var(--surface); border: 1.5px solid var(--border-hi);
+  border-radius: var(--radius); padding: 24px; position: sticky; top: 82px;
+}
+.ins-badge {
+  display: inline-block; font-size: 12px; font-weight: 800;
+  padding: 4px 11px; border-radius: 999px;
+  background: var(--orange-soft); color: var(--orange); margin-bottom: 10px;
+}
+.inspector h2 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+.inspector .lead { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
+.ins-block {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+.ins-block h4 { font-size: 13px; font-weight: 800; color: var(--orange); margin-bottom: 6px; }
+.ins-block ul { padding-right: 18px; font-size: 13.5px; color: #DCE0E8; display: grid; gap: 5px; }
+.ins-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* Revenue Simulator */
+.sim-card {
+  margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+}
+.sim-grid { display: grid; grid-template-columns: repeat(3, 1fr) 1.1fr; gap: 18px; align-items: center; margin-top: 14px; }
+.slider-box label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.slider-box label b { color: var(--orange); }
+.slider-box input[type="range"] { width: 100%; accent-color: var(--orange); cursor: pointer; }
+.sim-out {
+  background: linear-gradient(135deg, rgba(247,148,29,.18), rgba(247,148,29,.05));
+  border: 1px solid var(--border-hi); border-radius: 14px; padding: 16px; text-align: center;
+}
+.sim-out span { font-size: 12.5px; color: var(--muted); display: block; }
+.sim-out strong { font-size: 28px; font-weight: 900; color: var(--orange); display: block; margin: 2px 0; }
+.sim-out small { font-size: 12.5px; color: var(--text); }
+
+/* ── PANEL 2: 2026 MARKETING TRENDS & EDGE ── */
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.trend-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .18s, transform .18s;
+}
+.trend-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+.pill-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pill {
+  font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: var(--orange-soft); color: var(--orange);
+}
+.pill.green { background: var(--green-soft); color: var(--green); }
+.pill.blue { background: var(--blue-soft); color: var(--blue); }
+.pill.purple { background: var(--purple-soft); color: var(--purple); }
+.impact { font-size: 12px; color: var(--muted); font-weight: 700; }
+.trend-card h3 { font-size: 18px; font-weight: 800; }
+.trend-card p { font-size: 14px; color: var(--muted); flex: 1; }
+.trend-action {
+  background: var(--surface-2); border-radius: 10px; padding: 12px;
+  font-size: 13px; border-right: 3px solid var(--orange);
+}
+.trend-action b { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* ── PANEL 3: WHATSAPP SCRIPTS STUDIO ── */
+.vars-bar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;
+}
+.var-f label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.var-f input {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px;
+}
+.var-f input:focus { outline: none; border-color: var(--orange); }
+.scripts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.script-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 12px;
+}
+.script-card h3 { font-size: 16.5px; font-weight: 800; }
+.script-when { font-size: 12.5px; color: var(--muted); }
+.wa-box {
+  background: #102A1C; border: 1px solid rgba(37,211,102,.28); color: #E8F8EE;
+  border-radius: 14px 4px 14px 14px; padding: 14px 16px;
+  font-size: 13.8px; white-space: pre-line; line-height: 1.6; flex: 1;
+}
+.script-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── PANEL 4: CONTENT CALENDAR & REELS ── */
+.content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.content-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 10px;
+}
+.status-btn {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.status-btn[data-st="filmed"] { background: var(--blue-soft); color: var(--blue); border-color: rgba(56,189,248,.4); }
+.status-btn[data-st="posted"] { background: var(--green-soft); color: var(--green); border-color: rgba(37,211,102,.4); }
+.hook-box {
+  background: var(--surface-2); border-radius: 10px; padding: 11px 13px;
+  font-size: 13.5px; color: #FDE6C4;
+}
+
+/* ── PANEL 5: ASSET HUB ── */
+.asset-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filter-btn {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.filter-btn.active { background: var(--orange); color: #0E1013; border-color: var(--orange); }
+.assets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.asset-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.asset-thumb {
+  height: 180px; background: var(--surface-2); position: relative; overflow: hidden;
+}
+.asset-thumb img, .asset-thumb video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.asset-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.asset-body h3 { font-size: 16px; font-weight: 800; }
+.asset-body p { font-size: 13px; color: var(--muted); flex: 1; }
+.asset-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+/* ── PANEL 6: LAUNCH CHECKLIST & NOTES ── */
+.check-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 20px; align-items: start; }
+.check-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+}
+.prog-bar {
+  height: 10px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 12px 0 20px;
+}
+.prog-fill { height: 100%; background: var(--orange); width: 0%; transition: width .25s ease; }
+.check-list { list-style: none; display: grid; gap: 10px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 14px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+}
+.check-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--orange); cursor: pointer; }
+.check-item.done { opacity: .62; }
+.check-item.done strong { text-decoration: line-through; }
+.check-item strong { display: block; font-size: 14.5px; }
+.check-item span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.notes-area {
+  width: 100%; min-height: 240px; padding: 14px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); font-size: 14px; resize: vertical; line-height: 1.6;
+}
+.notes-area:focus { outline: none; border-color: var(--orange); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 20px; left: 20px; z-index: 90;
+  background: var(--orange); color: #0E1013; font-weight: 800; font-size: 13.5px;
+  padding: 11px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  transform: translateY(80px); opacity: 0; transition: all .22s;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 1024px) {
+  .kpi-strip, .vars-bar, .sim-grid { grid-template-columns: repeat(2, 1fr); }
+  .funnel-board, .check-layout { grid-template-columns: 1fr; }
+  .cards-3, .assets-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .kpi-strip, .vars-bar, .sim-grid, .cards-3, .scripts-grid, .content-grid, .assets-grid { grid-template-columns: 1fr; }
+  .topbar-in { padding: 10px 14px; }
+  .shell { padding: 18px 14px 56px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <svg viewBox="-4 14 526.2 94" aria-label="XTRAONE">
+        <g transform="translate(0 16.65) scale(0.8820)">
+          <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="50" cy="50" r="38" stroke="currentColor"/>
+            <path d="M42 38L54 30V70" stroke="#F7941D"/>
+          </g>
+        </g>
+        <g transform="translate(118.20 0)">
+          <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 46.5L46.5 93.5M46.5 46.5L6.5 93.5M73.5 28V82Q73.5 93.5 85.5 93.5H90.5M65.5 46.5H91.5M110.5 46.5V93.5M110.5 68Q110.5 46.5 134.5 46.5M200.5 70.0A23.5 23.5 0 1 0 153.5 70.0A23.5 23.5 0 1 0 200.5 70.0M200.5 46.5V93.5M285.5 46.5V93.5M285.5 93.5V70.0A21 23.5 0 0 1 327.5 70.0V93.5M347.5 70.0H393.5A23.5 23.5 0 1 0 386.5 87"/>
+            <path d="M266.5 70.0A23.5 23.5 0 1 0 219.5 70.0A23.5 23.5 0 1 0 266.5 70.0" stroke="#F7941D"/>
+          </g>
+        </g>
+      </svg>
+      <span class="brand-pill">קנבס שיווק 2026</span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="אזורי הקנבס">
+      <button class="tab" role="tab" aria-selected="true" data-tab="funnel">🗺️ משפך השיווק</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="trends">🔥 מה עובד היום</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="scripts">💬 סקריפטים לוואטסאפ</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="content">🎬 תוכן ו-Reels</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="assets">🗂️ נכסי הפרויקט</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="checklist">✅ צ׳קליסט השקה</button>
+    </nav>
+
+    <div class="top-actions">
+      <a class="btn primary" href="landing.html" target="_blank">עמוד הנחיתה ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ═══════════════ PANEL 1: INTERACTIVE FUNNEL CANVAS ═══════════════ -->
+  <section class="panel active" id="tab-funnel">
+    <div class="panel-head">
+      <div>
+        <h1>מפת המשפך האינטראקטיבית של XTRAONE</h1>
+        <p>לחצו על כל תחנה במסע של ההורה (מגילוי באינסטגרם ועד המלצה בשולי המגרש) כדי לראות את התוכנית, הכלים והנכסים המחוברים אליה.</p>
+      </div>
+      <a class="btn" href="landing.html?coach=1" target="_blank">🔗 מחולל קישור אישי להורה</a>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><span>קהל יעד ליבה</span><strong>הורים · <bdi class="ltr">6–14</bdi></strong><small>ביטחון עצמי ומנטליות דרך כדורגל</small></div>
+      <div class="kpi"><span>שער כניסה (ללא סיכון)</span><strong><bdi class="ltr">₪250</bdi></strong><small>מפגש היכרות · מקוזז מכל מסלול</small></div>
+      <div class="kpi"><span>מסלול הדגל (הכי נבחר)</span><strong><bdi class="ltr">₪3,450</bdi></strong><small>15 מפגשים · ₪230 למפגש</small></div>
+      <div class="kpi"><span>נכסים מוכנים בתיקייה</span><strong>38+ קבצים</strong><small>עמוד נחיתה, 5 כיוונים, 20 פוסטים ולוגו</small></div>
+    </div>
+
+    <div class="funnel-board">
+      <div class="nodes-wrap">
+        <div class="nodes-track" id="funnel-nodes">
+          <button type="button" class="node selected" data-stage="0">
+            <div class="node-ico">📱</div>
+            <div><h3>1. גילוי מקומי — Instagram Reels & Stories</h3><p>סרטוני Mic'd-Up של רן במגרש + תיוג שכונה/מגרש + קריאה לתגובה ("כתבו ביטחון")</p></div>
+            <span class="node-tag">Top of Funnel</span>
+          </button>
+          <div class="arrow-sep">↓</div>
+          <button type="button" class="node" data-stage="1">
+            <div class="node-ico">🎙️</div>
+            <div><h3>2. מעבר לוואטסאפ + הודעה קולית (Speed-to-Lead)</h3><p>תגובה תוך דקות + 25 שניות של הודעה קולית רגועה מרן שבונה אמון מיידי</p></div>
+            <span class="node-tag">המרה פי 3</span>
+          </button>
+          <div class="arrow-sep">↓</div>
+          <button type="button" class="node" data-stage="2">
+            <div class="node-ico">✨</div>
+            <div><h3>3. שליחת עמוד הנחיתה המותאם (landing.html#שם)</h3><p>ההורה פותח דף אישי על שם הילד, מסמן מה מוכר לו ורואה את המסלולים</p></div>
+            <span class="node-tag">נכס מרכזי</span>
+          </button>
+          <div class="arrow-sep">↓</div>
+          <button type="button" class="node" data-stage="3">
+            <div class="node-ico">⚽</div>
+            <div><h3>4. מפגש היכרות והערכה (₪250 מקוזז)</h3><p>חוויית הצלחה ראשונה במגרש + שיחת סיכום של 5 דקות עם ההורים ובחירת מסלול</p></div>
+            <span class="node-tag">סגירה</span>
+          </button>
+          <div class="arrow-sep">↓</div>
+          <button type="button" class="node" data-stage="4">
+            <div class="node-ico">🔁</div>
+            <div><h3>5. גלגל התנופה — שימור ופה-לאוזן בשולי המגרש</h3><p>הודעת "בהצלחה במשחק" בשבת בבוקר + בקשת המלצה + תמריץ חבר מביא חבר</p></div>
+            <span class="node-tag">צמיחה אורגנית</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="inspector" id="stage-inspector" aria-live="polite"></aside>
+    </div>
+
+    <!-- Interactive Monthly Revenue Simulator -->
+    <div class="sim-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h3 style="font-size:18px;font-weight:900">📊 סימולטור הכנסה חודשית (יעדי המשפך)</h3>
+        <span style="font-size:13px;color:var(--muted)">הזיזו את הסליידרים כדי לתכנן יעד חודשי ריאלי לרן</span>
+      </div>
+      <div class="sim-grid">
+        <div class="slider-box">
+          <label><span>פניות חודשיות (וואטסאפ/אינסטגרם)</span><b id="v-leads">20</b></label>
+          <input type="range" id="s-leads" min="5" max="60" value="20">
+        </div>
+        <div class="slider-box">
+          <label><span>% שמגיעים למפגש היכרות</span><b id="v-intro">50%</b></label>
+          <input type="range" id="s-intro" min="20" max="90" step="5" value="50">
+        </div>
+        <div class="slider-box">
+          <label><span>% שסוגרים תהליך (ממוצע ₪3,450)</span><b id="v-close">50%</b></label>
+          <input type="range" id="s-close" min="20" max="90" step="5" value="50">
+        </div>
+        <div class="sim-out">
+          <span>פוטנציאל הכנסה חודשי</span>
+          <strong id="sim-rev" class="ltr">₪18,500</strong>
+          <small id="sim-sub">10 מפגשי היכרות ← 5 תהליכים חדשים</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PANEL 2: 2026 TRENDS & EDGE ═══════════════ -->
+  <section class="panel" id="tab-trends">
+    <div class="panel-head">
+      <div>
+        <h1>מה באמת עובד היום בשיווק אימון אישי לילדים (2026)</h1>
+        <p>מבוסס על מה שממיר הכי גבוה כיום בתחום אימון הילדים והנוער — מותאם במיוחד לבידול המנטלי של XTRAONE.</p>
+      </div>
+    </div>
+
+    <div class="cards-3">
+      <article class="trend-card">
+        <div class="pill-row"><span class="pill">וידאו אותנטי</span><span class="impact">השפעה: גבוהה מאוד</span></div>
+        <h3>1. "Mic'd-Up Coach" (רן עם מיקרופון)</h3>
+        <p>הורים לא מחפשים לראות תרגילי כדורגל מפונפנים — הם רוצים <b>לשמוע</b> איך המאמן מדבר לילד כשהוא טועה. סרטון של 20 שניות שבו שומעים את רן מרגיע ומחזק ילד ממיר פי 4 מכל מודעה גרפית.</p>
+        <div class="trend-action"><b>הצעד ל-XTRAONE:</b> לצלם 3 קטעי 15–25 שניות עם מיקרופון דש (או סאונד נקי ממעגל הסיכום כמו ב-<code>field_mentoring.mp4</code>) + כתוביות גדולות בעברית.</div>
+      </article>
+
+      <article class="trend-card">
+        <div class="pill-row"><span class="pill green">וואטסאפ</span><span class="impact">השפעה: קריטית</span></div>
+        <h3>2. הודעה קולית של 25 שניות במקום טקסט</h3>
+        <p>כשפונה הורה מתלבט, חומת טקסט מרגישה כמו מכירה. הודעה קולית חמה ורגועה מרן (שמזכירה את שם הילד) יוצרת חיבור אנושי מיידי לפני שנפגשו אפילו פעם אחת.</p>
+        <div class="trend-action"><b>הצעד ל-XTRAONE:</b> אחרי פנייה — לענות תוך 15 דקות עם הודעה קולית קצרה + לשלוח את הקישור האישי <code>landing.html#שם_הילד</code>.</div>
+      </article>
+
+      <article class="trend-card">
+        <div class="pill-row"><span class="pill blue">אינסטגרם</span><span class="impact">השפעה: גבוהה</span></div>
+        <h3>3. Comment-to-DM (תגובה שמפעילה שיחה)</h3>
+        <p>קישור בביו מאבד 80% מהתנועה. היום הכי חזק לסיים Reel/קרוסלה ב: "כתבו 'ביטחון' בתגובות ואשלח לכם בפרטי 3 שאלות לדרך הביתה מהמשחק" — ומהפרטי להעביר לוואטסאפ.</p>
+        <div class="trend-action"><b>הצעד ל-XTRAONE:</b> להפוך את פוסט הטיפ להורים (<code>p4</code>) ל-Reel קצר עם מילת מפתח בתגובות.</div>
+      </article>
+
+      <article class="trend-card">
+        <div class="pill-row"><span class="pill purple">פסיכולוגיית הורים</span><span class="impact">הבידול שלכם</span></div>
+        <h3>4. כלל שני הקהלים (הורה משלם, ילד צופה)</h3>
+        <p>הילד רוצה להרגיש כמו מסי וליהנות; ההורה רוצה לראות יציבות רגשית, הקשבה ופחות התפרצויות תסכול בבית. המסר חייב לחבר ביניהם: "כדורגל הוא הכלי, הביטחון הוא המטרה".</p>
+        <div class="trend-action"><b>הצעד ל-XTRAONE:</b> כבר מוטמע ב-<code>landing.html</code> עם בורר ה"לפני / אחרי" — להשתמש באותה שפה גם בפתיחה של כל Reel.</div>
+      </article>
+
+      <article class="trend-card">
+        <div class="pill-row"><span class="pill green">שימור והמלצות</span><span class="impact">עלות: ₪0</span></div>
+        <h3>5. הודעת "בהצלחה במשחק" בשבת בבוקר</h3>
+        <p>הורים לילדים בכדורגל מדברים בשולי המגרש בסופ״ש. הודעת וואטסאפ אישית מרן בבוקר המשחק ("תזכיר לנועם את הנשימה אחרי טעות!") הופכת כל הורה לשגריר נלהב מול שאר ההורים בקבוצה.</p>
+        <div class="trend-action"><b>הצעד ל-XTRAONE:</b> 5 דקות בכל שישי/שבת לשלוח הודעה קצרה לילדים הפעילים (סקריפט מוכן בטאב "סקריפטים").</div>
+      </article>
+
+      <article class="trend-card">
+        <div class="pill-row"><span class="pill">לוקאליות</span><span class="impact">חשיפה ממוקדת</span></div>
+        <h3>6. היפר-לוקאליות ורשת הקארפול</h3>
+        <p>אימון פיזי 1 על 1 הוא עסק שכונתי. הורים מחפשים מאמן קרוב לבית ורוצים לדעת אילו עוד משפחות מהאזור מתאמנות אצלו.</p>
+        <div class="trend-action"><b>הצעד ל-XTRAONE:</b> לתייג מיקום/שכונה בכל סטורי ופוסט, להוסיף אזור פעילות ל-<code>COPY.md</code> ולדף, ולהציע תמריץ "חבר מהקבוצה" (לדוגמה 50% הנחה על מפגש לממליץ).</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PANEL 3: WHATSAPP SCRIPTS STUDIO ═══════════════ -->
+  <section class="panel" id="tab-scripts">
+    <div class="panel-head">
+      <div>
+        <h1>סטודיו הודעות וואטסאפ (העתק-הדבק בשנייה)</h1>
+        <p>מלאו את הפרטים למעלה — כל 6 ההודעות מתעדכנות אוטומטית עם שם ההורה, שם הילד והקישור האישי לדף הנחיתה.</p>
+      </div>
+    </div>
+
+    <div class="vars-bar">
+      <div class="var-f"><label for="v-parent">שם ההורה</label><input id="v-parent" value="דנה"></div>
+      <div class="var-f"><label for="v-child">שם הילד</label><input id="v-child" value="נועם"></div>
+      <div class="var-f"><label for="v-slot">מועד מוצע להיכרות</label><input id="v-slot" value="שלישי ב-16:30"></div>
+      <div class="var-f"><label for="v-url">כתובת עמוד הנחיתה (לשליחה)</label><input id="v-url" value="https://shimi777.github.io/xtraone/landing.html" dir="ltr"></div>
+    </div>
+
+    <div class="scripts-grid" id="scripts-grid"></div>
+  </section>
+
+  <!-- ═══════════════ PANEL 4: CONTENT CALENDAR & REELS ═══════════════ -->
+  <section class="panel" id="tab-content">
+    <div class="panel-head">
+      <div>
+        <h1>מנוע התוכן השבועי (Reels + קרוסלות מוכנות)</h1>
+        <p>שילוב בין הנכסים שכבר מוכנים ב-<code>exports/instagram/</code> לבין 4 רעיונות Reels חדשים בסגנון 2026. לחצו על הסטטוס כדי לעדכן התקדמות (נשמר אוטומטית).</p>
+      </div>
+      <a class="btn" href="instagram/index.html" target="_blank">פתיחת חבילת האינסטגרם המוכנה ↗</a>
+    </div>
+
+    <div class="content-grid" id="content-grid"></div>
+  </section>
+
+  <!-- ═══════════════ PANEL 5: PROJECT ASSET HUB ═══════════════ -->
+  <section class="panel" id="tab-assets">
+    <div class="panel-head">
+      <div>
+        <h1>גלריית כל נכסי הפרויקט</h1>
+        <p>כל מה שנבנה בתיקיית <code>sport_mentor</code> במקום אחד — לחיצה אחת לפתיחה או תצוגה.</p>
+      </div>
+    </div>
+
+    <div class="asset-filters" id="asset-filters">
+      <button type="button" class="filter-btn active" data-cat="all">הכל</button>
+      <button type="button" class="filter-btn" data-cat="web">עמודי נחיתה</button>
+      <button type="button" class="filter-btn" data-cat="pricing">מחירונים לוואטסאפ</button>
+      <button type="button" class="filter-btn" data-cat="social">אינסטגרם ומיתוג</button>
+      <button type="button" class="filter-btn" data-cat="media">וידאו ותמונות מהמגרש</button>
+    </div>
+
+    <div class="assets-grid" id="assets-grid"></div>
+  </section>
+
+  <!-- ═══════════════ PANEL 6: LAUNCH CHECKLIST & NOTES ═══════════════ -->
+  <section class="panel" id="tab-checklist">
+    <div class="panel-head">
+      <div>
+        <h1>צ׳קליסט השקה + סעיפים פתוחים מרן (COPY.md)</h1>
+        <p>כל הסעיפים המסומנים ב-⚠️ ב-<code>COPY.md</code> יחד עם משימות השיווק הקריטיות. הסימונים וההערות נשמרים בדפדפן.</p>
+      </div>
+    </div>
+
+    <div class="check-layout">
+      <div class="check-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-size:18px;font-weight:800">התקדמות לעלייה לאוויר</h3>
+          <strong id="check-pct" style="color:var(--orange)">0%</strong>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+        <ul class="check-list" id="check-list"></ul>
+      </div>
+
+      <div class="check-box">
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px">📝 הערות והחלטות לפגישה עם רן</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px">כתבו כאן תשובות מרן (אזור פעילות, מחיר נסיעות, ציטוטי הורים אמיתיים וכו׳) — נשמר אוטומטית.</p>
+        <textarea class="notes-area" id="ran-notes" placeholder="לדוגמה:&#10;- אזור פעילות: ירושלים והסביבה&#10;- משך מפגש: 50 דקות&#10;- סליקה: Grow עד 12 תשלומים&#10;- ציטוט מאמא של..."></textarea>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  const toast = msg => {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  };
+
+  // ── Tabs ──
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b === btn));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
+    });
+  });
+
+  // ── PANEL 1: Funnel Inspector ──
+  const STAGES = [
+    {
+      badge: 'שלב 1 · Top of Funnel',
+      title: 'גילוי מקומי באינסטגרם (Reels + Stories)',
+      lead: 'המטרה כאן היא לא למכור חבילה של 15 מפגשים — אלא לגרום להורה מקומי לעצור, להזדהות עם הכאב של הילד ולשלוח מילה אחת בפרטי.',
+      doList: [
+        'להעלות 2 Reels בשבוע: אחד Mic\'d-Up מהמגרש ואחד טיפ קצר להורים.',
+        'לתייג עיר/שכונה בכל פוסט וסטורי כדי שהאלגוריתם יציג להורים באזור.',
+        'להשתמש בקרוסלות המוכנות (a1–a7 "5 סימנים", b1–b6 "מה קורה במפגש").',
+        'CTA קבוע: "כתבו \'ביטחון\' בתגובות או שלחו וואטסאפ".'
+      ],
+      metric: 'יעד: 15–25 פניות DM / וואטסאפ בחודש.',
+      links: [
+        { label: 'חבילת אינסטגרם מוכנה', href: 'instagram/index.html' },
+        { label: 'טקסטים לפוסטים', href: 'instagram/captions.md' }
+      ]
+    },
+    {
+      badge: 'שלב 2 · Speed-to-Lead',
+      title: 'מעבר מהיר לוואטסאפ + הודעה קולית',
+      lead: 'הורים פונים בערב אחרי שהילד חזר מתוסכל מאימון או משחק. תגובה מהירה עם קול רגוע ובטוח של רן מנצחת כל מתחרה.',
+      doList: [
+        'לענות תוך 15–30 דקות כשהרגש עדיין חי.',
+        'לשאול 2 שאלות קצרות: בן כמה הילד? מה הדבר שהכי הייתם רוצים שישתנה?',
+        'לשלוח הודעה קולית של 20–30 שניות (חום, הקשבה, אפס לחץ מכירתי).',
+        'להציע שיחת טלפון של 5 דקות או לשלוח ישר את הדף האישי.'
+      ],
+      metric: 'יעד: מעל 60% מהפניות עוברות לשיחה או צפייה בדף האישי.',
+      links: [
+        { label: 'עבור לסקריפטים מוכנים', tab: 'scripts' }
+      ]
+    },
+    {
+      badge: 'שלב 3 · הנכס המרכזי',
+      title: 'שליחת עמוד הנחיתה המותאם אישית',
+      lead: 'מיד אחרי השיחה, רן שולח קישור עם שם הילד (landing.html#נועם). ההורה מרגיש יחס אישי עוד לפני המפגש הראשון.',
+      doList: [
+        'להיכנס למצב מאמן (landing.html?coach=1), להקליד שם ילד ולהעתיק קישור.',
+        'לצרף במידת הצורך את תמונת המחירון (pricing-v*-one.png) להורים שרוצים תמונה מהירה.',
+        'ההורה מסמן מה מוכר לו אצל הילד, והבחירות חוזרות לרן בוואטסאפ מוכן.',
+        'אם לא ענו אחרי 48 שעות — לשלוח פולו-אפ עדין (בטאב סקריפטים).'
+      ],
+      metric: 'יעד: 50%+ מהצופים בדף האישי קובעים מפגש היכרות.',
+      links: [
+        { label: 'פתח עמוד נחיתה (דמו נועם)', href: 'landing.html?name=%D7%A0%D7%95%D7%A2%D7%9D' },
+        { label: 'מצב מאמן ליצירת קישור', href: 'landing.html?coach=1' }
+      ]
+    },
+    {
+      badge: 'שלב 4 · המרה לתהליך',
+      title: 'מפגש היכרות והערכה (₪250 מקוזז)',
+      lead: 'מפגש ההיכרות מוריד 100% מהסיכון להורה. ברגע שהילד יורד מהמגרש עם חיוך ותחושת הצלחה — ההחלטה להמשיך טבעית.',
+      doList: [
+        'להתכונן מראש לפי הנקודות שההורה סימן בעמוד הנחיתה.',
+        'לסיים ב-5 דקות שיחה עם ההורים: מה ראיתי אצל הילד, ואיזה מסלול (10/15/20) מתאים לו.',
+        'להזכיר שה-₪250 מקוזזים במלואם ואפשר לפרוס לתשלומים.',
+        'לשלוח באותו ערב סיכום קצר בוואטסאפ עם המלצת המסלול.'
+      ],
+      metric: 'יעד: 50%–70% סגירה למסלול (ממוצע 15 מפגשים = ₪3,450).',
+      links: [
+        { label: 'צפה במחירונים', tab: 'assets' }
+      ]
+    },
+    {
+      badge: 'שלב 5 · גלגל התנופה',
+      title: 'שימור, המלצות ושולי המגרש',
+      lead: 'באימון ילדים, הורה מרוצה שווה 3–4 לקוחות חדשים מהקבוצה או מהכיתה — אם רק נותנים לו רגעים קטנים לספר עליהם.',
+      doList: [
+        'לשלוח הודעת "בהצלחה במשחק" קצרה בשישי/שבת בבוקר.',
+        'אחרי מפגש 5–6 (כשרואים שינוי ראשון): לבקש ציטוט קצר בוואטסאפ לעמוד הנחיתה.',
+        'להציע תמריץ "חבר מהקבוצה": מפנה חבר שסוגר תהליך ← מקבל מפגש מתנה / 50% הנחה.',
+        'להפעיל רשימת תפוצה להורים לעדכון על שעות פנויות ומחנות חופש.'
+      ],
+      metric: 'יעד: 30% מהלקוחות החדשים מגיעים מהמלצה ישירה בעלות ₪0.',
+      links: [
+        { label: 'סקריפט בקשת המלצה', tab: 'scripts' },
+        { label: 'צ׳קליסט איסוף המלצות', tab: 'checklist' }
+      ]
+    }
+  ];
+
+  const inspector = document.getElementById('stage-inspector');
+  function renderStage(idx) {
+    const s = STAGES[idx];
+    document.querySelectorAll('.node').forEach((n, i) => n.classList.toggle('selected', i === idx));
+    inspector.innerHTML = `
+      <span class="ins-badge">${s.badge}</span>
+      <h2>${s.title}</h2>
+      <p class="lead">${s.lead}</p>
+      <div class="ins-block">
+        <h4>מה עושים בפועל:</h4>
+        <ul>${s.doList.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="ins-block">
+        <h4>מדד הצלחה (KPI):</h4>
+        <div style="font-size:13.5px;font-weight:700">${s.metric}</div>
+      </div>
+      <div class="ins-links">
+        ${s.links.map(l => l.tab
+          ? `<button type="button" class="btn primary" data-jump="${l.tab}">${l.label}</button>`
+          : `<a class="btn primary" href="${l.href}" target="_blank">${l.label} ↗</a>`
+        ).join('')}
+      </div>
+    `;
+    inspector.querySelectorAll('[data-jump]').forEach(b => {
+      b.addEventListener('click', () => document.querySelector(`.tab[data-tab="${b.dataset.jump}"]`).click());
+    });
+  }
+  document.querySelectorAll('.node').forEach(n => n.addEventListener('click', () => renderStage(+n.dataset.stage)));
+  renderStage(0);
+
+  // ── Revenue Simulator ──
+  const sLeads = document.getElementById('s-leads');
+  const sIntro = document.getElementById('s-intro');
+  const sClose = document.getElementById('s-close');
+  function calcSim() {
+    const leads = +sLeads.value, introP = +sIntro.value, closeP = +sClose.value;
+    document.getElementById('v-leads').textContent = leads;
+    document.getElementById('v-intro').textContent = introP + '%';
+    document.getElementById('v-close').textContent = closeP + '%';
+    const intros = Math.round(leads * (introP / 100));
+    const deals = Math.round(intros * (closeP / 100));
+    const introOnlyRev = Math.max(0, intros - deals) * 250;
+    const total = deals * 3450 + introOnlyRev;
+    document.getElementById('sim-rev').textContent = '₪' + total.toLocaleString('en-US');
+    document.getElementById('sim-sub').textContent = `${intros} מפגשי היכרות ← ${deals} תהליכים חדשים (ממוצע 15 מפגשים)`;
+  }
+  [sLeads, sIntro, sClose].forEach(el => el.addEventListener('input', calcSim));
+  calcSim();
+
+  // ── PANEL 3: WhatsApp Scripts ──
+  const SCRIPTS = [
+    {
+      title: '1. מיד אחרי שיחת טלפון ראשונה',
+      when: 'שולחים תוך 10 דקות מסיום השיחה + הקישור האישי',
+      body: (p, c, s, u) => `היי ${p}, היה לי ממש נעים לדבר איתך על ${c}!\n\nכמו שדיברנו, הכנתי לכם דף קצר שמסביר איך אני עובד, איך נראה מפגש ומה המסלולים:\n${u}#${encodeURIComponent(c)}\n\nאפשר לסמן שם מה הכי מוכר לכם אצל ${c}, וזה יעזור לי להתכונן למפגש ההיכרות שלנו.\nאם נוח לכם, יש לי מקום פנוי ב${s} — מתאים?`
+    },
+    {
+      title: '2. מעבר מאינסטגרם לוואטסאפ (Speed-to-Lead)',
+      when: 'כשמגיבים "ביטחון" או שולחים DM באינסטגרם',
+      body: (p, c) => `היי ${p}! איזה כיף שכתבת לי ⚽\nכדי שאוכל לכוון אותך הכי מדויק עבור ${c} — בן כמה הוא היום, ומה הדבר שהכי היית רוצה שנחזק אצלו (ביטחון, התמודדות עם טעויות, או טכניקה)?\n\nאם נוח לך, אפשר גם להמשיך בשיחה קצרה של 3 דקות בוואטסאפ.`
+    },
+    {
+      title: '3. פולו-אפ עדין (48 שעות אחרי שליחת הדף)',
+      when: 'בלי לחץ — רק לפתוח שיחה ולעזור להחליט',
+      body: (p, c, s) => `היי ${p}, מה שלומך? 😊\nרק בודק אם הספקת להציץ בדף ששלחתי עבור ${c} ואם עלו שאלות.\nבלי שום לחץ — אם תרצו שנתאם מפגש היכרות אחד ב-${s} כדי ש${c} ירגיש את המגרש בלי התחייבות, אני כאן.`
+    },
+    {
+      title: '4. הודעת "בהצלחה במשחק" (שבת בבוקר)',
+      when: 'מנוע הנאמנות וההמלצות הכי חזק בשולי המגרש',
+      body: (p, c) => `בוקר טוב ${p}! תמסור ל${c} המון בהצלחה היום במשחק ⚽🔥\nתזכיר לו את מה שתרגלנו השבוע: אם יש טעות — נשימה אחת של 3 שניות וישר למהלך הבא. תעדכנו אותי איך היה!`
+    },
+    {
+      title: '5. בקשת המלצה מהורה מרוצה',
+      when: 'אחרי מפגש 5–6 כשההורה משתף בשינוי שראה',
+      body: (p, c) => `${p}, ממש מרגש לשמוע את מה שסיפרת על ${c}! 🧡\nאני בונה עכשיו את העמוד החדש של XTRAONE ורוצה שהורים אחרים יקראו מילים אמיתיות מהורים.\nאם יש לך דקה — אשמח ממש לשניים-שלושה משפטים שלך על השינוי שראית אצל ${c} (רק שם פרטי וגיל).`
+    },
+    {
+      title: '6. הצעת "חבר מהקבוצה" (Referral)',
+      when: 'שולחים להורים פעילים ומרוצים אחת לחודשיים',
+      body: (p, c) => `היי ${p}! פתחתי החודש שני מקומות פנויים נוספים לאימונים אישיים.\nאם יש ל${c} חבר מהקבוצה או מהכיתה שההורים שלו מחפשים חיזוק לביטחון ולכדורגל — כל הורה שיגיע דרכך ויסגור תהליך מזכה אתכם במפגש אישי ב-50% הנחה (או מפגש מתנה בהדרכת הורים). 🙌`
+    }
+  ];
+
+  const scriptsGrid = document.getElementById('scripts-grid');
+  const vP = document.getElementById('v-parent');
+  const vC = document.getElementById('v-child');
+  const vS = document.getElementById('v-slot');
+  const vU = document.getElementById('v-url');
+
+  function renderScripts() {
+    const p = vP.value.trim() || 'דנה';
+    const c = vC.value.trim() || 'נועם';
+    const s = vS.value.trim() || 'שלישי ב-16:30';
+    const u = vU.value.trim() || 'https://xtraone.co.il/landing.html';
+    scriptsGrid.innerHTML = SCRIPTS.map((sc, i) => {
+      const txt = sc.body(p, c, s, u);
+      return `
+        <article class="script-card">
+          <div>
+            <h3>${sc.title}</h3>
+            <div class="script-when">${sc.when}</div>
+          </div>
+          <div class="wa-box">${txt.replace(/</g, '&lt;')}</div>
+          <div class="script-btns">
+            <button type="button" class="btn primary" data-copy-script="${i}">📋 העתק הודעה</button>
+            <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">שלח בוואטסאפ ↗</a>
+          </div>
+        </article>`;
+    }).join('');
+    scriptsGrid.querySelectorAll('[data-copy-script]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const idx = +btn.dataset.copyScript;
+        const txt = SCRIPTS[idx].body(p, c, s, u);
+        try { await navigator.clipboard.writeText(txt); toast('✓ ההודעה הועתקה ללוח'); } catch (e) {}
+      });
+    });
+  }
+  [vP, vC, vS, vU].forEach(el => el.addEventListener('input', renderScripts));
+  renderScripts();
+
+  // ── PANEL 4: Content Calendar & Reels ──
+  const CONTENT = [
+    { id: 'c1', type: 'Reel · Mic\'d-Up (חדש)', day: 'שבוע 1 · ראשון', title: 'מה אומרים לילד 3 שניות אחרי שהחמיץ גול?', hook: 'פתיחה: קלוז-אפ של רן כורע בגובה העיניים (בסגנון field_mentoring.mp4) + כתובית: "הטעות היא לא הבעיה. מה שקורה 3 שניות אחריה — זה הכל."', cta: 'כתבו "איפוס" בתגובות ואשלח לכם את טכניקת ה-3 שניות.' },
+    { id: 'c2', type: 'קרוסלה מוכנה (a1–a7)', day: 'שבוע 1 · רביעי', title: '5 סימנים שהילד לא מאמין בעצמו', hook: 'הנכס כבר מוכן ב-exports/instagram/a1.png עד a7.png + קפשן מוכן ב-captions.md.', cta: 'שמרו לפעם הבאה שהילד חוזר מתוסכל + שלחו וואטסאפ.' },
+    { id: 'c3', type: 'Reel · טיפ להורים (חדש)', day: 'שבוע 2 · ראשון', title: 'השאלה האחת באוטו בדרך הביתה מהמשחק', hook: 'פתיחה: רן מדבר ישירות למצלמה במגרש: "במקום לשאול \'למה לא מסרת?\', נסו לשאול היום רק את השאלה הזאת..."', cta: 'שמרו ליום שבת ושלחו להורה נוסף מהקבוצה.' },
+    { id: 'c4', type: 'קרוסלה מוכנה (b1–b6)', day: 'שבוע 2 · רביעי', title: 'מה באמת קורה במפגש אישי אחד?', hook: 'הנכס מוכן ב-exports/instagram/b1.png עד b6.png — מראה את 4 השלבים של מפגש XTRAONE.', cta: 'מפגש היכרות ב-₪250 (מקוזז מהתהליך) — לינק בוואטסאפ.' },
+    { id: 'c5', type: 'Reel · לפני / אחרי (חדש)', day: 'שבוע 3 · ראשון', title: 'איך הופכים "אני לא מצליח" ל-"תנסה אותי שוב"', hook: '3 שניות קושי בתרגיל כדור ← 5 שניות תיקון וחיזוק מרן ← 5 שניות הצלחה וכיף (High-Five!).', cta: 'רוצים שנתחיל במפגש היכרות? שלחו הודעה.' },
+    { id: 'c6', type: 'סטוריז אינטראקטיביים (s1–s3)', day: 'כל שבוע · חמישי/שישי', title: 'סקר הורים + מדבקת שאלות + קישור וואטסאפ', hook: 'מוכן ב-exports/instagram/s1.png עד s3.png — מוסיפים מדבקת סקר (כן / לפעמים) ומדבקת קישור ישיר.', cta: 'לחיצה ישירה לוואטסאפ של רן.' }
+  ];
+  const ST_CYCLE = ['idea', 'filmed', 'posted'];
+  const ST_LABEL = { idea: '💡 בתכנון', filmed: '🎥 מוכן להעלאה', posted: '✅ פורסם' };
+  const savedContent = JSON.parse(localStorage.getItem('xtraone_content_st') || '{}');
+
+  const contentGrid = document.getElementById('content-grid');
+  function renderContent() {
+    contentGrid.innerHTML = CONTENT.map(c => {
+      const st = savedContent[c.id] || (c.type.includes('מוכנ') ? 'filmed' : 'idea');
+      return `
+        <article class="content-card">
+          <div class="pill-row">
+            <span class="pill ${c.type.includes('חדש') ? 'purple' : 'blue'}">${c.type} · ${c.day}</span>
+            <button type="button" class="status-btn" data-cid="${c.id}" data-st="${st}">${ST_LABEL[st]}</button>
+          </div>
+          <h3>${c.title}</h3>
+          <div class="hook-box">${c.hook}</div>
+          <div style="font-size:13px;color:var(--muted)"><b style="color:var(--orange)">CTA:</b> ${c.cta}</div>
+        </article>`;
+    }).join('');
+    contentGrid.querySelectorAll('.status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cur = btn.dataset.st;
+        const next = ST_CYCLE[(ST_CYCLE.indexOf(cur) + 1) % ST_CYCLE.length];
+        savedContent[btn.dataset.cid] = next;
+        localStorage.setItem('xtraone_content_st', JSON.stringify(savedContent));
+        renderContent();
+        toast('הסטטוס עודכן: ' + ST_LABEL[next]);
+      });
+    });
+  }
+  renderContent();
+
+  // ── PANEL 5: Asset Hub ──
+  const ASSETS = [
+    { cat: 'web', title: '⭐ עמוד הנחיתה הראשי (חדש)', desc: 'דף נחיתה מלא בעברית עם בורר לפני/אחרי, מפת אימון חיה, מחשבון תשלומים ותצוגת וואטסאפ.', img: 'assets/ran_highfive.jpg', links: [['פתח דף', 'landing.html'], ['דמו נועם', 'landing.html?name=%D7%A0%D7%95%D7%A2%D7%9D']] },
+    { cat: 'web', title: 'גלריית 5 הכיוונים', desc: 'השוואה בין 5 שפות עיצוב (לוח טקטיקה, פוסטר, כרטיסים, גרף התקדמות, מכתב אישי).', img: 'exports/pricing-v2-one.png', links: [['פתח גלריה', 'index.html']] },
+    { cat: 'pricing', title: 'מחירון לוואטסאפ · פוסטר כתום', desc: 'תמונת מחירון חדה לשליחה מיידית בצ׳אט וואטסאפ.', img: 'exports/pricing-v2-one.png', links: [['צפה ב-PNG', 'exports/pricing-v2-one.png'], ['עמוד תדמית', 'brand/b2-poster.html']] },
+    { cat: 'pricing', title: 'מחירון לוואטסאפ · לוח טקטיקה', desc: 'עיצוב לוח מאמן כהה במסגרת כתומה.', img: 'exports/pricing-v1-one.png', links: [['צפה ב-PNG', 'exports/pricing-v1-one.png'], ['עמוד תדמית', 'brand/b1-tactics.html']] },
+    { cat: 'pricing', title: 'מחירון לוואטסאפ · מכתב אישי מרן', desc: 'חם ואישי — המשך טבעי לשיחת טלפון עם הורים.', img: 'exports/pricing-v5-one.png', links: [['צפה ב-PNG', 'exports/pricing-v5-one.png'], ['עמוד תדמית', 'brand/b5-letter.html']] },
+    { cat: 'social', title: 'חבילת אינסטגרם (20 עיצובים)', desc: '2 קרוסלות מלאות, 4 פוסטים ו-3 סטוריז מוכנים להעלאה + קפשנים.', img: 'exports/instagram/a1.png', links: [['פתח תצוגה', 'instagram/index.html']] },
+    { cat: 'social', title: 'ספר המותג "האחד" (לוגו וכרטיסים)', desc: 'לוגו SVG, כרטיסי ביקור, מדבקות, אווטארים ותבניות מותג.', img: 'exports/one-guide.png', links: [['פתח מדריך', 'logos/one/index.html']] },
+    { cat: 'media', title: 'וידאו: רן בגובה העיניים (חדש)', desc: 'קליפ 4:5 חדש מהמגרש — חיזוק אישי ושיחה קרובה עם הילדים.', img: 'assets/field_mentoring.jpg', links: [['נגן וידאו', 'assets/field_mentoring.mp4']] },
+    { cat: 'media', title: 'וידאו: כדרור ביחד במגרש', desc: 'קליפ 4:5 של רן משחק ומכדרר לצד הילדים.', img: 'assets/field_play.jpg', links: [['נגן וידאו', 'assets/field_play.mp4']] },
+    { cat: 'media', title: 'תמונה: מעגל הסיכום (חדש)', desc: 'תמונה חדה 800×1000 של רן במעגל הסיכום עם הילדים.', img: 'assets/field_circle.jpg', links: [['פתח תמונה', 'assets/field_circle.jpg']] }
+  ];
+
+  const assetsGrid = document.getElementById('assets-grid');
+  function renderAssets(cat) {
+    const list = cat === 'all' ? ASSETS : ASSETS.filter(a => a.cat === cat);
+    assetsGrid.innerHTML = list.map(a => `
+      <article class="asset-card">
+        <div class="asset-thumb"><img src="${a.img}" alt="${a.title}" loading="lazy"></div>
+        <div class="asset-body">
+          <h3>${a.title}</h3>
+          <p>${a.desc}</p>
+          <div class="asset-actions">
+            ${a.links.map(([lbl, href], idx) => `<a class="btn ${idx === 0 ? 'primary' : ''}" href="${href}" target="_blank">${lbl} ↗</a>`).join('')}
+          </div>
+        </div>
+      </article>`).join('');
+  }
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('active', x === b));
+      renderAssets(b.dataset.cat);
+    });
+  });
+  renderAssets('all');
+
+  // ── PANEL 6: Launch Checklist & Notes (localStorage) ──
+  const CHECKS = [
+    { id: 'k1', title: '⚠️ אישור פריסה לתשלומים (Grow / מורנינג)', sub: 'לוודא שרן מחובר לסליקה שתומכת עד 12 תשלומים' },
+    { id: 'k2', title: '⚠️ הגדרת אזור פעילות + תוספת נסיעות לבית הלקוח', sub: 'לעדכן ב-COPY.md ובשאלות הנפוצות (למשל: ירושלים והסביבה)' },
+    { id: 'k3', title: '⚠️ אישור מע״מ ומשך מפגש מדויק (45 או 60 דק׳)', sub: 'להוסיף שורה ברורה במסלולים וב-FAQ' },
+    { id: 'k4', title: '⚠️ איסוף 2–3 המלצות אמיתיות מהורים', sub: 'להשתמש בסקריפט #5 בטאב "סקריפטים" ולהוסיף לדף הנחיתה' },
+    { id: 'k5', title: '⚠️ אישור הורים לפרסום תמונות/וידאו של הילדים', sub: 'במיוחד לסרטונים החדשים מ-Photos-1-001 לפני פרסום באינסטגרם' },
+    { id: 'k6', title: '⚠️ בדיקת סעיף ביטולים והחזרים מול עו״ד', sub: 'חוק הגנת הצרכן לעסקה מתמשכת — לפני שליחת תנאים מלאים' },
+    { id: 'k7', title: '🚀 העלאת landing.html + assets/ לדומיין חי (Netlify / Cloudflare / GitHub Pages)', sub: 'כדי שכל קישור #שם_הילד ייפתח מיידית בוואטסאפ של ההורה' },
+    { id: 'k8', title: '📱 הגדרת WhatsApp Business + הודעת פתיחה + קישור בביו באינסטגרם', sub: 'חיבור מלא בין Reels → DM → וואטסאפ → דף אישי' }
+  ];
+  const savedChecks = JSON.parse(localStorage.getItem('xtraone_checks') || '{}');
+  const checkList = document.getElementById('check-list');
+
+  function renderChecks() {
+    let done = 0;
+    checkList.innerHTML = CHECKS.map(c => {
+      const ok = !!savedChecks[c.id];
+      if (ok) done++;
+      return `
+        <li>
+          <label class="check-item ${ok ? 'done' : ''}">
+            <input type="checkbox" data-kid="${c.id}" ${ok ? 'checked' : ''}>
+            <div><strong>${c.title}</strong><span>${c.sub}</span></div>
+          </label>
+        </li>`;
+    }).join('');
+    const pct = Math.round((done / CHECKS.length) * 100);
+    document.getElementById('check-pct').textContent = `${pct}% (${done}/${CHECKS.length})`;
+    document.getElementById('prog-fill').style.width = pct + '%';
+    checkList.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        savedChecks[inp.dataset.kid] = inp.checked;
+        localStorage.setItem('xtraone_checks', JSON.stringify(savedChecks));
+        renderChecks();
+      });
+    });
+  }
+  renderChecks();
+
+  const notesEl = document.getElementById('ran-notes');
+  notesEl.value = localStorage.getItem('xtraone_ran_notes') || '';
+  notesEl.addEventListener('input', () => localStorage.setItem('xtraone_ran_notes', notesEl.value));
+})();
+</script>
+</body>
+</html>

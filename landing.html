@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTRAONE · רן עזרא יצחק · אימון כדורגל אישי ומנטלי לילדים</title>
+<meta name="description" content="אימון כדורגל אישי, אחד על אחד עם רן עזרא יצחק, שבונה לילד ביטחון עצמי, כלים מנטליים וויסות רגשי. גילאי 6–14.">
+<meta property="og:title" content="XTRAONE · ילד שמאמין בעצמו, במגרש ומחוצה לו">
+<meta property="og:description" content="אימון כדורגל אישי 1 על 1 שבונה ביטחון עצמי, כלים מנטליים וויסות רגשי לילדים בגילאי 6–14.">
+<meta property="og:image" content="assets/ran_highfive_sq.jpg">
+<meta name="theme-color" content="#0D0E10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0D0E10;
+  --ink-2: #191B1F;
+  --ink-3: #262930;
+  --paper: #FAF9F6;
+  --white: #FFFFFF;
+  --muted: #5A5C61;
+  --muted-light: rgba(255,255,255,.72);
+  --line: #E6E3DC;
+  --line-dark: rgba(255,255,255,.12);
+  --orange: #F7941D;
+  --orange-hover: #E5820D;
+  --orange-deep: #C46800;
+  --tint: #FFF4E5;
+  --tint-2: #FFE6C4;
+  --wa: #25D366;
+  --wa-dark: #128C7E;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 12px 36px rgba(13,14,16,.07);
+  --shadow-lg: 0 24px 60px rgba(13,14,16,.14);
+  --max: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video, svg { max-width: 100%; display: block; }
+button, input { font-family: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.amt { direction: ltr; unicode-bidi: isolate; display: inline-flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.amt small { font-size: .58em; font-weight: 700; opacity: .85; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* ── Header ── */
+.bar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(13,14,16,.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-dark);
+}
+.bar .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; height: 68px;
+}
+.logo { display: inline-flex; align-items: center; color: var(--white); text-decoration: none; flex-shrink: 0; }
+.logo svg { height: 24px; width: auto; }
+.nav { display: flex; align-items: center; gap: 24px; }
+.nav a {
+  color: rgba(255,255,255,.78); text-decoration: none; font-size: 14.5px; font-weight: 500;
+  transition: color .18s;
+}
+.nav a:hover { color: var(--orange); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 26px; border-radius: 999px;
+  background: var(--orange); color: var(--ink);
+  font-weight: 800; font-size: 16px; text-decoration: none;
+  border: 2px solid var(--orange); cursor: pointer;
+  transition: transform .18s, background .18s, box-shadow .18s;
+  box-shadow: 0 8px 24px rgba(247,148,29,.28);
+}
+.btn:hover { background: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(247,148,29,.38); }
+.btn.small { padding: 9px 18px; font-size: 14px; box-shadow: none; }
+.btn.ghost {
+  background: transparent; color: var(--white); border-color: rgba(255,255,255,.28);
+  box-shadow: none; font-weight: 600;
+}
+.btn.ghost:hover { border-color: var(--orange); color: var(--orange); background: rgba(247,148,29,.08); }
+.btn.outline {
+  background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none;
+}
+.btn.outline:hover { background: var(--ink); color: var(--white); }
+.btn.wa-solid {
+  background: #25D366; border-color: #25D366; color: #062814;
+  box-shadow: 0 10px 26px rgba(37,211,102,.28);
+}
+.btn.wa-solid:hover { background: #1EBE5D; border-color: #1EBE5D; }
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  background: var(--ink);
+  color: var(--white);
+  padding: 52px 0 68px;
+  overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(247,148,29,.18), transparent 46%),
+    radial-gradient(circle at 86% 80%, rgba(247,148,29,.10), transparent 42%);
+}
+/* Subtle pitch chalk lines in hero background */
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06;
+  background-image:
+    linear-gradient(to left, #fff 1px, transparent 1px),
+    linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 78%);
+}
+.hero-grid {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.12fr .88fr;
+  gap: 44px; align-items: center;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(247,148,29,.14); border: 1px solid rgba(247,148,29,.38);
+  color: #FFBE6B; font-size: 13.5px; font-weight: 700;
+  margin-bottom: 18px;
+}
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(247,148,29,.22); }
+.hero h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 900; line-height: 1.1; letter-spacing: -.02em;
+  margin-bottom: 18px;
+}
+.hero h1 em {
+  font-style: normal; color: var(--orange);
+  position: relative; display: inline-block;
+}
+.hero .sub {
+  font-size: clamp(16.5px, 1.9vw, 19.5px);
+  color: var(--muted-light); max-width: 540px;
+  margin-bottom: 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+.trust-strip {
+  display: flex; flex-wrap: wrap; gap: 10px 20px;
+  padding-top: 22px; border-top: 1px solid var(--line-dark);
+  font-size: 13.5px; color: rgba(255,255,255,.78);
+}
+.trust-strip span { display: inline-flex; align-items: center; gap: 7px; }
+.trust-strip i { color: var(--orange); font-style: normal; font-weight: 800; }
+
+.hero-media { position: relative; }
+.hero-frame {
+  position: relative; border-radius: 24px; overflow: hidden;
+  border: 2px solid rgba(247,148,29,.45);
+  box-shadow: 0 28px 70px rgba(0,0,0,.5);
+  aspect-ratio: 4 / 5;
+  background: #17191C;
+}
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.hero-frame::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 42%;
+  background: linear-gradient(to top, rgba(13,14,16,.88), transparent);
+  pointer-events: none;
+}
+.hero-badge {
+  position: absolute; bottom: 18px; right: 18px; left: 18px; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(13,14,16,.82); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.16);
+  padding: 13px 16px; border-radius: 14px;
+}
+.hero-badge strong { display: block; font-size: 15px; color: var(--white); }
+.hero-badge span { font-size: 12.5px; color: rgba(255,255,255,.72); }
+.hero-badge .pct {
+  background: var(--orange); color: var(--ink); font-weight: 900;
+  font-size: 18px; padding: 6px 12px; border-radius: 10px;
+  direction: ltr; flex-shrink: 0;
+}
+
+/* ── Shared Section Rhythm ── */
+section.band { padding: 76px 0; }
+section.band.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+section.band.dark { background: var(--ink); color: var(--white); }
+.sec-head { max-width: 680px; margin-bottom: 36px; }
+.sec-tag {
+  display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
+  color: var(--orange-deep); background: var(--tint);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+.dark .sec-tag { background: rgba(247,148,29,.16); color: #FFBE6B; }
+.sec-head h2 {
+  font-size: clamp(26px, 3.6vw, 40px); font-weight: 900; line-height: 1.15;
+  margin-bottom: 10px;
+}
+.sec-head p { color: var(--muted); font-size: 16.5px; }
+.dark .sec-head p { color: var(--muted-light); }
+
+/* ── EDGE #1: Before / After Moment Switcher ── */
+.moment-tabs {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
+}
+.moment-tab {
+  padding: 11px 18px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--white);
+  color: var(--ink); font-size: 14.5px; font-weight: 600;
+  cursor: pointer; transition: all .18s;
+}
+.moment-tab:hover { border-color: var(--orange); }
+.moment-tab[aria-selected="true"] {
+  background: var(--ink); color: var(--white); border-color: var(--ink);
+  box-shadow: 0 8px 20px rgba(13,14,16,.14);
+}
+.ba-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.ba-card {
+  border-radius: var(--radius); padding: 28px; position: relative;
+  border: 1.5px solid var(--line); background: var(--white);
+  box-shadow: var(--shadow);
+}
+.ba-card.after {
+  background: linear-gradient(155deg, #FFF9F0 0%, #FFFFFF 65%);
+  border-color: var(--orange);
+}
+.ba-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+  margin-bottom: 16px;
+}
+.ba-card.before .ba-label { background: #F1F0EC; color: #555; }
+.ba-card.after .ba-label { background: var(--orange); color: var(--ink); }
+.ba-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+.ba-card p { color: var(--muted); font-size: 15.5px; margin-bottom: 16px; }
+.ba-tool {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 13px 15px; border-radius: 12px;
+  background: rgba(247,148,29,.1); font-size: 14px; font-weight: 600; color: var(--ink);
+}
+.ba-tool b { color: var(--orange-deep); }
+.ba-card.before .ba-tool { background: #F5F4F0; color: var(--muted); font-weight: 500; }
+
+/* ── EDGE #2: Interactive Child Profile & Live Roadmap Builder ── */
+.builder-shell {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 24px; padding: 32px; box-shadow: var(--shadow);
+}
+.builder-top {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px;
+  padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+}
+.field-label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+.name-input {
+  width: 100%; padding: 12px 16px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  font-size: 15.5px; color: var(--ink); transition: border-color .18s;
+}
+.name-input:focus { outline: none; border-color: var(--orange); background: var(--white); }
+.age-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.age-pill {
+  flex: 1; min-width: 105px; padding: 11px 14px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  cursor: pointer; text-align: center; transition: all .18s;
+}
+.age-pill strong { display: block; font-size: 15px; font-weight: 800; }
+.age-pill span { display: block; font-size: 12px; color: var(--muted); }
+.age-pill[aria-pressed="true"] {
+  background: var(--tint); border-color: var(--orange);
+}
+.age-pill[aria-pressed="true"] strong { color: var(--orange-deep); }
+
+.signs-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  list-style: none; margin-bottom: 24px;
+}
+.sign-btn {
+  width: 100%; text-align: right; padding: 14px 16px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  color: var(--ink); font-size: 14.5px; font-weight: 600; line-height: 1.4;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transition: all .18s;
+}
+.sign-btn::after {
+  content: "+"; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  background: var(--white); border: 1.5px solid var(--line); color: var(--muted);
+  transition: all .18s;
+}
+.sign-btn:hover { border-color: var(--orange); background: var(--white); }
+.sign-btn[aria-pressed="true"] {
+  background: var(--tint); border-color: var(--orange); color: var(--ink);
+  box-shadow: 0 4px 14px rgba(247,148,29,.14);
+}
+.sign-btn[aria-pressed="true"]::after {
+  content: "✓"; background: var(--orange); border-color: var(--orange); color: var(--ink);
+}
+
+.roadmap-live {
+  background: var(--ink); color: var(--white);
+  border-radius: 18px; padding: 24px;
+  display: grid; grid-template-columns: 1.3fr .7fr; gap: 20px; align-items: center;
+}
+.roadmap-live .rl-tag {
+  font-size: 12px; font-weight: 800; color: var(--orange);
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px;
+}
+.roadmap-live h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.roadmap-live p { font-size: 14.5px; color: var(--muted-light); }
+.rl-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rl-pills span {
+  font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+  background: rgba(247,148,29,.18); color: #FFCA85; border: 1px solid rgba(247,148,29,.35);
+}
+.roadmap-cta { text-align: left; }
+
+/* ── Pillars & Session Flow ── */
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 44px;
+}
+.pillar {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--radius); padding: 26px; position: relative;
+  transition: transform .18s, border-color .18s;
+}
+.pillar:hover { transform: translateY(-3px); border-color: var(--orange); }
+.pillar-num {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--tint); color: var(--orange-deep);
+  display: grid; place-items: center; font-weight: 900; font-size: 16px;
+  margin-bottom: 14px;
+}
+.pillar h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.pillar p { color: var(--muted); font-size: 15px; }
+
+.flow-box {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 22px; padding: 28px;
+}
+.flow-box-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 10px; margin-bottom: 20px;
+}
+.flow-box-head h3 { font-size: 22px; font-weight: 800; }
+.flow-box-head span { font-size: 14px; color: var(--muted); }
+.flow-bar {
+  display: flex; gap: 6px; height: 12px; margin-bottom: 22px; border-radius: 999px; overflow: hidden;
+}
+.flow-bar i {
+  display: block; height: 100%; border-radius: 999px; cursor: pointer;
+  background: #E5E2DA; transition: background .2s, transform .2s;
+}
+.flow-bar i.active { background: var(--orange); }
+.flow-list {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none;
+}
+.flow-item {
+  padding: 16px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--paper); cursor: pointer; transition: all .18s;
+}
+.flow-item.active {
+  background: var(--tint); border-color: var(--orange);
+}
+.flow-item .step-n {
+  font-size: 12px; font-weight: 800; color: var(--orange-deep); margin-bottom: 4px;
+}
+.flow-item h4 { font-size: 16px; font-weight: 800; margin-bottom: 5px; }
+.flow-item p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+/* ── Field Media Reel (Real Photos & Videos) ── */
+.shots-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+}
+.shot {
+  position: relative; background: var(--ink-2);
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--line-dark);
+  display: flex; flex-direction: column;
+}
+.shot-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #000; }
+.shot-media img, .shot-media video { width: 100%; height: 100%; object-fit: cover; }
+.shot-tag {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  background: rgba(13,14,16,.76); backdrop-filter: blur(8px);
+  color: var(--white); font-size: 11.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15);
+}
+.vp {
+  position: absolute; bottom: 12px; left: 12px; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(13,14,16,.8); color: var(--white);
+  border: 1px solid rgba(255,255,255,.25);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+.vp:hover { background: var(--orange); color: var(--ink); border-color: var(--orange); transform: scale(1.06); }
+.vp svg { width: 16px; height: 16px; }
+.vp .on { display: none; }
+.vp[aria-pressed="true"] .on { display: block; }
+.vp[aria-pressed="true"] .off { display: none; }
+.shot figcaption {
+  padding: 15px 16px; font-size: 14px; color: rgba(255,255,255,.86); line-height: 1.45;
+}
+
+/* ── Steps ── */
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none;
+}
+.step-card {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--radius); padding: 22px; position: relative;
+}
+.step-card.done { background: #F4F7F4; border-color: #C7DEC9; }
+.step-card.next { background: var(--tint); border-color: var(--orange); box-shadow: 0 10px 28px rgba(247,148,29,.14); }
+.step-badge {
+  display: inline-block; font-size: 12px; font-weight: 800;
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  background: var(--paper); color: var(--muted);
+}
+.step-card.done .step-badge { background: #DCF2DF; color: #166534; }
+.step-card.next .step-badge { background: var(--orange); color: var(--ink); }
+.step-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.step-card p { font-size: 14px; color: var(--muted); }
+
+/* ── Coach & Commitment ── */
+.coach-grid {
+  display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: center;
+  margin-bottom: 40px;
+}
+.coach-photo {
+  position: relative; border-radius: 24px; overflow: hidden;
+  border: 3px solid var(--orange); aspect-ratio: 1 / 1;
+  box-shadow: var(--shadow-lg);
+}
+.coach-photo img { width: 100%; height: 100%; object-fit: cover; }
+.coach-copy h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; margin-bottom: 14px; }
+.coach-copy p { font-size: 16.5px; color: var(--muted); margin-bottom: 20px; max-width: 600px; }
+.creds { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+.creds li {
+  background: var(--paper); border: 1.5px solid var(--line);
+  padding: 9px 15px; border-radius: 12px; font-size: 14px; font-weight: 700;
+}
+.promises {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.promise {
+  background: var(--paper); border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm); padding: 22px;
+}
+.promise strong { display: block; font-size: 16px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+.promise p { font-size: 14px; color: var(--muted); }
+
+/* ── Pricing, Curve & Live WhatsApp Preview ── */
+.pricing-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px; margin-bottom: 24px;
+}
+.quiz-box {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 20px; padding: 22px 24px; margin-bottom: 24px;
+}
+.quiz-box p.q-title { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; }
+.quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-opts button {
+  padding: 10px 18px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  font-size: 14.5px; font-weight: 600; cursor: pointer; transition: all .18s;
+}
+.quiz-opts button:hover { border-color: var(--orange); }
+.quiz-opts button[aria-pressed="true"] {
+  background: var(--orange); border-color: var(--orange); color: var(--ink); font-weight: 800;
+}
+.quiz-rec { margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--orange-deep); min-height: 22px; }
+
+.pay-toggle {
+  display: inline-flex; background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 4px; gap: 4px;
+}
+.pay-toggle button {
+  padding: 8px 16px; border-radius: 999px; border: 0; background: transparent;
+  font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all .18s;
+}
+.pay-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+.tiers-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;
+  margin-bottom: 28px;
+}
+.tier {
+  background: var(--white); border: 2px solid var(--line);
+  border-radius: 22px; padding: 28px 24px;
+  display: flex; flex-direction: column; position: relative;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.tier:hover { transform: translateY(-3px); }
+.tier.star {
+  border-color: var(--orange);
+  box-shadow: 0 18px 44px rgba(247,148,29,.16);
+}
+.tier.chosen {
+  border-color: var(--ink);
+  box-shadow: 0 20px 48px rgba(13,14,16,.14);
+}
+.tier.star.chosen { border-color: var(--orange); }
+.tier-badge {
+  position: absolute; top: -13px; right: 22px;
+  background: var(--orange); color: var(--ink);
+  font-size: 12.5px; font-weight: 900; padding: 4px 13px; border-radius: 999px;
+}
+.tier-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.tier-num { font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); }
+.tier-num span { font-size: 15px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.tier-save {
+  font-size: 12px; font-weight: 800; color: #166534; background: #DCF2DF;
+  padding: 4px 9px; border-radius: 999px;
+}
+.tier h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+.tier .desc { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; flex: 1; }
+.tier-price {
+  padding-top: 16px; border-top: 1px solid var(--line); margin-bottom: 16px;
+}
+.tier-price .main-p { font-size: 32px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.tier-price .sub-p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.tier .pick-btn {
+  width: 100%; padding: 13px 18px; border-radius: 12px;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  font-size: 15px; font-weight: 800; cursor: pointer; transition: all .18s;
+}
+.tier .pick-btn:hover, .tier.chosen .pick-btn { background: var(--ink); color: var(--white); }
+.tier.star .pick-btn { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.tier.star .pick-btn:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
+
+/* Live WhatsApp Preview Card */
+.wa-preview-box {
+  background: var(--ink); color: var(--white);
+  border-radius: 24px; padding: 28px;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
+}
+.wa-bubble {
+  background: #E7FFDB; color: #111B21;
+  border-radius: 16px 4px 16px 16px;
+  padding: 16px 18px; font-size: 15px; line-height: 1.55;
+  position: relative; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.wa-bubble-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.5px; color: #54656F; margin-top: 8px;
+}
+.wa-preview-info h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.wa-preview-info p { font-size: 14.5px; color: var(--muted-light); margin-bottom: 18px; }
+.wa-preview-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.copy-msg-btn {
+  padding: 13px 18px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.26); background: transparent;
+  color: var(--white); font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: all .18s;
+}
+.copy-msg-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+.fine { font-size: 13.5px; color: var(--muted); margin-top: 18px; text-align: center; }
+
+/* ── FAQ ── */
+.faq-list { max-width: 780px; display: grid; gap: 12px; }
+.faq-list details {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 16px; padding: 18px 22px; transition: border-color .18s;
+}
+.faq-list details[open] { border-color: var(--orange); }
+.faq-list summary {
+  font-size: 16.5px; font-weight: 800; cursor: pointer;
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+"; font-size: 22px; font-weight: 400; color: var(--orange-deep);
+  transition: transform .2s;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+/* ── Final CTA ── */
+.final-band {
+  background: var(--ink); color: var(--white);
+  padding: 76px 0; text-align: center; position: relative; overflow: hidden;
+}
+.final-band::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, rgba(247,148,29,.22), transparent 60%);
+}
+.final-band .wrap { position: relative; z-index: 2; max-width: 660px; }
+.final-mark { width: 54px; height: 54px; margin: 0 auto 18px; color: var(--white); }
+.final-band h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; margin-bottom: 12px; }
+.final-band p { color: var(--muted-light); font-size: 17px; margin-bottom: 26px; }
+.final-band .tel { margin-top: 16px; font-size: 15px; color: rgba(255,255,255,.7); }
+.final-band .tel a { color: var(--orange); font-weight: 700; text-decoration: none; }
+
+/* ── Footer & Coach Share Drawer ── */
+footer {
+  background: #08090B; color: rgba(255,255,255,.65);
+  border-top: 1px solid var(--line-dark); padding: 28px 0 92px;
+}
+footer .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  font-size: 13.5px;
+}
+.coach-link-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.75); padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; cursor: pointer; transition: all .18s;
+}
+.coach-link-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+.coach-drawer {
+  margin-top: 18px; padding: 20px; border-radius: 16px;
+  background: var(--ink-2); border: 1px solid rgba(247,148,29,.4);
+  display: none;
+}
+.coach-drawer.open { display: block; }
+.coach-drawer h4 { color: var(--white); font-size: 15px; margin-bottom: 8px; }
+.coach-drawer .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.coach-drawer input {
+  flex: 1; min-width: 180px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.2); background: var(--ink); color: var(--white);
+}
+.coach-drawer .out {
+  margin-top: 10px; font-size: 13px; color: #FFBE6B; word-break: break-all; direction: ltr; text-align: left;
+}
+
+/* ── Mobile Sticky Dock ── */
+.dock {
+  position: fixed; bottom: 14px; right: 16px; left: 16px; z-index: 55;
+  max-width: 440px; margin: 0 auto;
+  background: var(--orange); color: var(--ink);
+  padding: 14px 20px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-weight: 900; font-size: 15.5px; text-decoration: none;
+  box-shadow: 0 12px 32px rgba(0,0,0,.35);
+  transform: translateY(120px); opacity: 0; pointer-events: none;
+  transition: transform .28s ease, opacity .28s ease;
+}
+.dock.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+@media (min-width: 769px) { .dock { display: none; } }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .hero-grid, .ba-grid, .builder-top, .roadmap-live, .coach-grid, .wa-preview-box {
+    grid-template-columns: 1fr;
+  }
+  .hero-frame { max-width: 420px; margin: 0 auto; }
+  .signs-grid, .pillars-grid, .tiers-grid, .promises { grid-template-columns: 1fr; }
+  .flow-list, .steps-grid { grid-template-columns: 1fr 1fr; }
+  .shots-grid { grid-template-columns: 1fr 1fr; }
+  .coach-photo { max-width: 240px; }
+  .roadmap-cta { text-align: right; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .nav { display: none; }
+  section.band { padding: 54px 0; }
+  .hero { padding: 34px 0 48px; }
+  .builder-shell, .flow-box, .wa-preview-box { padding: 20px; }
+  .flow-list, .steps-grid { grid-template-columns: 1fr; }
+  .shots-grid {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    gap: 14px; padding-bottom: 8px; -webkit-overflow-scrolling: touch;
+  }
+  .shot { flex: 0 0 78%; scroll-snap-align: start; }
+  .hero-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="XTRAONE">
+      <svg viewBox="-4 14 526.2 94" aria-hidden="true" focusable="false">
+        <g transform="translate(0 16.65) scale(0.8820)">
+          <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="50" cy="50" r="38" stroke="currentColor"/>
+            <path d="M42 38L54 30V70" stroke="#F7941D"/>
+          </g>
+        </g>
+        <g transform="translate(118.20 0)">
+          <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 46.5L46.5 93.5M46.5 46.5L6.5 93.5M73.5 28V82Q73.5 93.5 85.5 93.5H90.5M65.5 46.5H91.5M110.5 46.5V93.5M110.5 68Q110.5 46.5 134.5 46.5M200.5 70.0A23.5 23.5 0 1 0 153.5 70.0A23.5 23.5 0 1 0 200.5 70.0M200.5 46.5V93.5M285.5 46.5V93.5M285.5 93.5V70.0A21 23.5 0 0 1 327.5 70.0V93.5M347.5 70.0H393.5A23.5 23.5 0 1 0 386.5 87"/>
+            <path d="M266.5 70.0A23.5 23.5 0 1 0 219.5 70.0A23.5 23.5 0 1 0 266.5 70.0" stroke="#F7941D"/>
+          </g>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#edge">מה משתנה</a>
+      <a href="#builder">התאמה לילד</a>
+      <a href="#field">מהמגרש</a>
+      <a href="#coach">עליי</a>
+      <a href="#prices">מסלולים</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <a class="btn small" data-wa href="https://wa.me/972533434416">וואטסאפ לרן</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" id="hero-eyebrow"><span class="dot"></span><span>אימון כדורגל אישי 1 על 1 · גילאי <bdi class="ltr">6–14</bdi></span></div>
+        <h1>ילד שמאמין בעצמו — <em>במגרש, בכיתה ובבית.</em></h1>
+        <p class="sub">אימון כדורגל אישי עם רן עזרא יצחק, שבונה לילד ביטחון עצמי, כלים מנטליים וויסות רגשי — דרך המשחק שהוא הכי אוהב.</p>
+        <div class="hero-actions">
+          <a class="btn" data-wa href="https://wa.me/972533434416">
+            <span>לקבוע מפגש היכרות בוואטסאפ</span>
+          </a>
+          <a class="btn ghost" href="#builder">בנו לילד מפת אימון ב-30 שניות ↓</a>
+        </div>
+        <div class="trust-strip">
+          <span><i>✓</i> תואר ראשון בחינוך וספורט (וינגייט)</span>
+          <span><i>✓</i> מאמן מוסמך UEFA C</span>
+          <span><i>✓</i> מעל 5 שנות ניסיון</span>
+          <span><i>✓</i> היכרות ב-<bdi>₪250</bdi> (מקוזז מהתהליך)</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-frame">
+          <img src="assets/ran_highfive.jpg" alt="רן עזרא יצחק נותן כיף לילד מחייך עם גביע וכדור על המגרש" width="900" height="1125">
+          <div class="hero-badge">
+            <div>
+              <strong>רן עזרא יצחק · XTRAONE</strong>
+              <span>אחוז אחד טוב יותר, בכל מפגש</span>
+            </div>
+            <div class="pct">+1%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDGE #1: BEFORE -> AFTER TRANSFORMATION LENS ── -->
+  <section class="band alt" id="edge">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">המעבר מהמגרש לחיים</span>
+        <h2>כדורגל הוא הכלי. הילד הוא המטרה.</h2>
+        <p>בחרו רגע אחד שמוכר לכם מהבית או מהמגרש — וראו מה משתנה כשיש לילד כלים מנטליים אמיתיים:</p>
+      </div>
+
+      <div class="moment-tabs" role="tablist" aria-label="רגעים מהיום-יום">
+        <button class="moment-tab" type="button" role="tab" aria-selected="true" data-moment="mistake">אחרי טעות במשחק</button>
+        <button class="moment-tab" type="button" role="tab" aria-selected="false" data-moment="pressure">לפני מבחן או אתגר</button>
+        <button class="moment-tab" type="button" role="tab" aria-selected="false" data-moment="giveup">כשמשהו לא מצליח</button>
+        <button class="moment-tab" type="button" role="tab" aria-selected="false" data-moment="shy">מול ילדים אחרים</button>
+      </div>
+
+      <div class="ba-grid" aria-live="polite">
+        <div class="ba-card before">
+          <span class="ba-label">לפני הכלים</span>
+          <h3 id="ba-before-h">טעות אחת — והילד מתפרק או נסגר</h3>
+          <p id="ba-before-p">החמצה קטנה או מסירה לא מדויקת גורמת לכעס עצמי, בכי, או רצון לרדת מהמגרש ולהפסיק לנסות.</p>
+          <div class="ba-tool" id="ba-before-f">המשפט שעובר לו בראש: "אני גרוע בזה, עדיף שלא אנסה בכלל."</div>
+        </div>
+        <div class="ba-card after">
+          <span class="ba-label">עם הכלים של XTRAONE</span>
+          <h3 id="ba-after-h">נשימה של 3 שניות — וחזרה מיד למשחק</h3>
+          <p id="ba-after-p">הילד לומד לזהות את התסכול בגוף, לעצור רגע, לדבר לעצמו אחרת ולהישאר במשחק גם אחרי טעות.</p>
+          <div class="ba-tool" id="ba-after-f"><b>הכלי שנבנה במגרש:</b> איפוס מהיר (Reset) + דיבור פנימי מקדם שנשאר איתו גם בשיעורי בית ומבחנים.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDGE #2: INTERACTIVE CHILD PROFILE & LIVE ROADMAP ── -->
+  <section class="band" id="builder">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">התאמה אישית ב-30 שניות</span>
+        <h2>מה מוכר לכם אצל הילד?</h2>
+        <p>סמנו גיל ומצבים שמוכרים לכם. המפה למטה והודעת הוואטסאפ לרן יתעדכנו אוטומטית.</p>
+      </div>
+
+      <div class="builder-shell">
+        <div class="builder-top">
+          <div>
+            <label class="field-label" for="child-name">שם הילד (אופציונלי — מתאים את כל הדף)</label>
+            <input class="name-input" id="child-name" type="text" placeholder="לדוגמה: נועם, איתי, מאיה..." maxlength="24" autocomplete="off">
+          </div>
+          <div>
+            <span class="field-label">באיזה גיל?</span>
+            <div class="age-pills" role="group" aria-label="קבוצת גיל">
+              <button type="button" class="age-pill" data-age="6–8" aria-pressed="false"><strong><bdi class="ltr">6–8</bdi></strong><span>יסודות והנאה</span></button>
+              <button type="button" class="age-pill" data-age="9–11" aria-pressed="true"><strong><bdi class="ltr">9–11</bdi></strong><span>ביטחון וויסות</span></button>
+              <button type="button" class="age-pill" data-age="12–14" aria-pressed="false"><strong><bdi class="ltr">12–14</bdi></strong><span>לחץ ומנהיגות</span></button>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">סמנו כל מה שמוכר לכם:</span>
+        <ul class="signs-grid">
+          <li><button type="button" class="sign-btn" data-pillar="רגשי" aria-pressed="false">מוותר מהר כשמשהו לא מצליח</button></li>
+          <li><button type="button" class="sign-btn" data-pillar="מנטלי" aria-pressed="false">נלחץ דווקא במשחקים ובמבחנים</button></li>
+          <li><button type="button" class="sign-btn" data-pillar="רגשי" aria-pressed="false">כועס על עצמו אחרי כל טעות</button></li>
+          <li><button type="button" class="sign-btn" data-pillar="מקצועי" aria-pressed="false">מאבד עניין כי לא מקבל מספיק דקות</button></li>
+          <li><button type="button" class="sign-btn" data-pillar="מקצועי" aria-pressed="false">מתבייש לנסות מול אחרים</button></li>
+          <li><button type="button" class="sign-btn" data-pillar="מנטלי" aria-pressed="false">מתקשה להתרכז לאורך זמן</button></li>
+        </ul>
+
+        <div class="roadmap-live" aria-live="polite">
+          <div>
+            <div class="rl-tag" id="rl-tag">מיקוד מומלץ למפגש ההיכרות · גילאי 9–11</div>
+            <h3 id="rl-title">בניית ביטחון אמיתי דרך חוויות הצלחה מובנות</h3>
+            <p id="rl-desc">בגילאי 9–11 אנחנו שמים דגש על כלים פשוטים לוויסות תסכול, דיבור פנימי חיובי והרגשת מסוגלות במגרש. סמנו למעלה מה מוכר לכם כדי לדייק עוד יותר.</p>
+            <div class="rl-pills" id="rl-pills">
+              <span>חימום ושליטה בכדור</span>
+              <span>כלים לוויסות רגשי</span>
+              <span>הגדרת מטרה אישית</span>
+            </div>
+          </div>
+          <div class="roadmap-cta">
+            <a class="btn" data-wa href="https://wa.me/972533434416">שלחו את המפה לרן</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── METHOD & SESSION FLOW ── -->
+  <section class="band alt" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">השיטה של XTRAONE</span>
+        <h2>שלושה עמודים שאני בונה בכל ילד</h2>
+        <p>אימון כדורגל שהוא גם מעבדה בטוחה לביטחון עצמי, התמודדות עם תסכול והתמדה.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>מקצועי</h3>
+          <p>טכניקה, שליטה בכדור וקבלת החלטות. כשהילד מרגיש שהוא באמת משתפר, הביטחון מגיע מבפנים ולא רק ממחמאות.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>מנטלי</h3>
+          <p>נשימה, מיקוד ודיבור פנימי. כלים פשוטים שהוא מתרגל במגרש ולוקח איתו ישירות לכיתה ולחיים.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>רגשי</h3>
+          <p>מה עושים עם טעות, תסכול ולחץ. ויסות רגשי שנבנה בהדרגה, מפגש אחרי מפגש, בקצב של הילד.</p>
+        </article>
+      </div>
+
+      <div class="flow-box">
+        <div class="flow-box-head">
+          <h3>ככה נראה מפגש אישי</h3>
+          <span>לחצו על כל שלב כדי לראות את המיקוד שלו</span>
+        </div>
+        <div class="flow-bar" aria-hidden="true">
+          <i class="active" style="flex:26" data-flow="0"></i>
+          <i style="flex:24" data-flow="1"></i>
+          <i style="flex:34" data-flow="2"></i>
+          <i style="flex:16" data-flow="3"></i>
+        </div>
+        <ol class="flow-list">
+          <li class="flow-item active" data-flow="0">
+            <div class="step-n">שלב 1 · כניסה לעניינים</div>
+            <h4>חימום וטכניקה</h4>
+            <p>עבודה עם כדור, שליטה וקבלת החלטות — יוצרים קצב טוב ותחושת הצלחה כבר בדקות הראשונות.</p>
+          </li>
+          <li class="flow-item" data-flow="1">
+            <div class="step-n">שלב 2 · ראש שקט</div>
+            <h4>תרגול מנטלי</h4>
+            <p>נשימה, מיקוד ודיבור פנימי תוך כדי תנועה — לא הרצאה יבשה, אלא תרגול חי במגרש.</p>
+          </li>
+          <li class="flow-item" data-flow="2">
+            <div class="step-n">שלב 3 · אמונה בעצמי</div>
+            <h4>משחק ותרגילי הצלחה</h4>
+            <p>מצבי משחק מותאמים שבהם הילד מתנסה, מתמודד עם אתגר אמיתי, מצליח ומרגיש את זה בגוף.</p>
+          </li>
+          <li class="flow-item" data-flow="3">
+            <div class="step-n">שלב 4 · לוקחים הביתה</div>
+            <h4>שיחה קצרה</h4>
+            <p>מה הצליח היום, איזה כלי עבד לנו, ואיך לוקחים אותו לשבוע הקרוב בבית ובבית הספר.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FIELD MEDIA REEL (NEW PHOTOS & VIDEOS) ── -->
+  <section class="band dark" id="field">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">מהמגרש · בלי פילטרים</span>
+        <h2>ככה זה נראה באמת</h2>
+        <p>רגעים אמיתיים מתוך אימונים עם רן — בגובה העיניים, בתנועה ובחיבור אישי.</p>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot">
+          <div class="shot-media">
+            <span class="shot-tag">וידאו · במגרש</span>
+            <video src="assets/field_play.mp4" poster="assets/field_play.jpg" muted loop playsinline preload="none" width="576" height="720" aria-label="רן מכדרר לצד ילד במגרש"></video>
+            <button class="vp" type="button" aria-pressed="false" aria-label="הפעלת הסרטון">
+              <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+              <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <figcaption>כדרור ביחד. אני משחק עם הילדים, לא רק עומד מהצד ומסביר להם.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media">
+            <span class="shot-tag">וידאו · בגובה העיניים</span>
+            <video src="assets/field_mentoring.mp4" poster="assets/field_mentoring.jpg" muted loop playsinline preload="none" width="576" height="720" aria-label="רן כורע בגובה העיניים ומדבר עם הילדים במעגל"></video>
+            <button class="vp" type="button" aria-pressed="false" aria-label="הפעלת הסרטון">
+              <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+              <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <figcaption>רגע של חיזוק אישי בגובה העיניים — כשהילד מרגיש שרואים אותו באמת.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media">
+            <span class="shot-tag">וידאו · הצלחה במשחק</span>
+            <video src="assets/field_game.mp4" poster="assets/field_game.jpg" muted loop playsinline preload="none" width="576" height="720" aria-label="רן מכניס כדור למשחק והילדים סביבו מחייכים"></video>
+            <button class="vp" type="button" aria-pressed="false" aria-label="הפעלת הסרטון">
+              <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+              <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <figcaption>מכניס כדור למשחק — וכל אחד מקבל את התור, הביטחון והמקום שלו.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media">
+            <span class="shot-tag">תמונה · מעגל סיכום</span>
+            <img src="assets/field_circle.jpg" alt="רן יושב במעגל עם הילדים בסוף האימון לשיחת סיכום" width="800" height="1000" loading="lazy">
+          </div>
+          <figcaption>השיחה בסוף האימון: מה הצליח היום, ומה לוקחים איתנו הביתה.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEPS ── -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">פשוט וברור</span>
+        <h2>איפה אנחנו בתהליך</h2>
+      </div>
+      <ol class="steps-grid">
+        <li class="step-card done">
+          <span class="step-badge">✓ כבר עשינו</span>
+          <h3>דיברנו בטלפון</h3>
+          <p>סיפרתם לי על הילד, ואני סיפרתי איך אני עובד ומה חשוב לנו לבנות.</p>
+        </li>
+        <li class="step-card next">
+          <span class="step-badge">השלב הבא</span>
+          <h3>מפגש היכרות והערכה</h3>
+          <p>מכיר את הילד במגרש, מעריך איפה הוא עומד ומגדיר מטרות. <bdi>₪250</bdi> — מקוזז מכל תהליך שנבחר.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-badge">שלב 3</span>
+          <h3>תהליך אישי</h3>
+          <p>10, 15 או 20 מפגשים, אחד על אחד, במגרש או ליד הבית בתיאום מראש.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-badge">שלב 4</span>
+          <h3>סיכום והמשך בבית</h3>
+          <p>מה השתנה, אילו כלים הילד לוקח הלאה, ואיך אתם ממשיכים לתמוך בו ביום-יום.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── COACH & HONEST COMMITMENT ── -->
+  <section class="band alt" id="coach">
+    <div class="wrap">
+      <div class="coach-grid">
+        <div class="coach-photo">
+          <img src="assets/ran_face.jpg" alt="רן עזרא יצחק" width="400" height="400" loading="lazy">
+        </div>
+        <div class="coach-copy">
+          <span class="sec-tag">נעים להכיר</span>
+          <h2>אני רן עזרא יצחק</h2>
+          <p>בן 27, מאמן כדורגל ומחנך. כבר יותר מחמש שנים שאני עובד עם ילדים ונוער, וראיתי שוב ושוב איך ילד שמקבל יחס אישי, סבלנות וכלים נכונים — משתנה לגמרי. אני מאמין שכל ילד יכול להשתפר באחוז אחד בכל מפגש, והאחוזים האלה מצטברים לביטחון אמיתי שנשאר לכל החיים.</p>
+          <ul class="creds">
+            <li>🎓 תואר ראשון בחינוך עם התמחות בספורט (מכללת וינגייט)</li>
+            <li>⚽ מאמן מוסמך UEFA C</li>
+            <li>⏱️ מעל 5 שנות ניסיון עם ילדים ונוער</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="promises">
+        <div class="promise">
+          <strong>1. מתחילים בלי סיכון</strong>
+          <p>מפגש ההיכרות עולה <bdi>₪250</bdi> ומאפשר לכם ולילד להרגיש את החיבור. ממשיכים לתהליך? הסכום מקוזז במלואו.</p>
+        </div>
+        <div class="promise">
+          <strong>2. כנות ושקיפות מלאה</strong>
+          <p>זהו אימון חינוכי-ספורטיבי עם כלים מנטליים ורגשיים — לא טיפול רגשי. אם אראה שהילד זקוק לליווי טיפולי, אגיד לכם זאת בכנות.</p>
+        </div>
+        <div class="promise">
+          <strong>3. שותפות מלאה עם ההורים</strong>
+          <p>השינוי לא נשאר רק במגרש. שיחות עדכון וסיכום איתכם עוזרות להטמיע את הכלים גם בכיתה ובבית.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING + LIVE WHATSAPP PREVIEW ── -->
+  <section class="band" id="prices">
+    <div class="wrap">
+      <div class="pricing-controls">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="sec-tag">המסלולים</span>
+          <h2>בוחרים את הקצב שנכון לילד</h2>
+          <p>מתחילים תמיד במפגש היכרות ב-<bdi>₪250</bdi>, והסכום מקוזז מכל מסלול שתבחרו.</p>
+        </div>
+        <div class="pay-toggle" role="group" aria-label="תצוגת מחיר">
+          <button type="button" data-pay="full" aria-pressed="true">מחיר מלא</button>
+          <button type="button" data-pay="monthly" aria-pressed="false">פריסה עד 12 תשלומים</button>
+        </div>
+      </div>
+
+      <div class="quiz-box" role="group" aria-labelledby="quiz-q">
+        <p class="q-title" id="quiz-q">לא בטוחים איזה מסלול לבחור? מה הכי חשוב לכם עכשיו?</p>
+        <div class="quiz-opts">
+          <button type="button" data-rec="10" aria-pressed="false">להתחיל ולבנות ביטחון בסיסי</button>
+          <button type="button" data-rec="15" aria-pressed="false">שהכלים יהפכו להרגל אמיתי אצלו</button>
+          <button type="button" data-rec="20" aria-pressed="false">ליווי צמוד לאורך כל העונה</button>
+        </div>
+        <p class="quiz-rec" id="quiz-rec" aria-live="polite"></p>
+      </div>
+
+      <div class="tiers-grid">
+        <article class="tier" data-n="10" data-name="בניית יסודות" data-total="2,600" data-monthly="217">
+          <div class="tier-top">
+            <div class="tier-num">10<span>מפגשים</span></div>
+          </div>
+          <h3>בניית יסודות</h3>
+          <p class="desc">ביטחון בסיסי, הרגלי אימון, וכלים ראשונים להתמודדות עם טעויות ותסכול. כולל שיחת סיכום עם ההורים.</p>
+          <div class="tier-price">
+            <div class="main-p"><span class="amt" data-price-el><small>₪</small>2,600</span></div>
+            <div class="sub-p" data-sub-el><bdi>₪260</bdi> למפגש</div>
+          </div>
+          <button type="button" class="pick-btn" data-pick="10">בחירה במסלול הזה</button>
+        </article>
+
+        <article class="tier star chosen" data-n="15" data-name="תהליך התפתחות" data-total="3,450" data-monthly="288">
+          <span class="tier-badge">⭐ הכי נבחר</span>
+          <div class="tier-top">
+            <div class="tier-num">15<span>מפגשים</span></div>
+            <span class="tier-save">חיסכון <bdi>₪450</bdi></span>
+          </div>
+          <h3>תהליך התפתחות</h3>
+          <p class="desc">הזמן שלוקח להרגל להפוך לטבע. כלים מנטליים שהילד לוקח למשחק, לכיתה ולבית. כולל שיחת עדכון באמצע + שיחת סיכום.</p>
+          <div class="tier-price">
+            <div class="main-p"><span class="amt" data-price-el><small>₪</small>3,450</span></div>
+            <div class="sub-p" data-sub-el><bdi>₪230</bdi> למפגש</div>
+          </div>
+          <button type="button" class="pick-btn" data-pick="15">בחירה במסלול הזה</button>
+        </article>
+
+        <article class="tier" data-n="20" data-name="תהליך עומק" data-total="4,200" data-monthly="350">
+          <div class="tier-top">
+            <div class="tier-num">20<span>מפגשים</span></div>
+            <span class="tier-save">חיסכון <bdi>₪1,000</bdi></span>
+          </div>
+          <h3>תהליך עומק</h3>
+          <p class="desc">ליווי לאורך עונה. כל מה שבהתפתחות + מפגש הדרכה להורים במתנה + סיכום כתוב בסוף התהליך.</p>
+          <div class="tier-price">
+            <div class="main-p"><span class="amt" data-price-el><small>₪</small>4,200</span></div>
+            <div class="sub-p" data-sub-el><bdi>₪210</bdi> למפגש</div>
+          </div>
+          <button type="button" class="pick-btn" data-pick="20">בחירה במסלול הזה</button>
+        </article>
+      </div>
+
+      <!-- EDGE #3: LIVE WHATSAPP MESSAGE PREVIEW -->
+      <div class="wa-preview-box">
+        <div>
+          <div class="wa-bubble" id="wa-preview-text" aria-live="polite">
+            היי רן, נשמח לקבוע מפגש היכרות, ומתעניינים במסלול תהליך התפתחות (15 מפגשים).
+            <div class="wa-bubble-meta">
+              <span>תצוגה מקדימה של ההודעה לרן</span>
+              <span>✓✓</span>
+            </div>
+          </div>
+        </div>
+        <div class="wa-preview-info">
+          <h3>מוכנים? ההודעה כבר כתובה עבורכם</h3>
+          <p>לחיצה אחת תפתח את וואטסאפ עם ההודעה המוכנה — תוכלו כמובן לערוך אותה לפני השליחה.</p>
+          <div class="wa-preview-actions">
+            <a class="btn wa-solid" data-wa href="https://wa.me/972533434416">שלחו לרן בוואטסאפ</a>
+            <button type="button" class="copy-msg-btn" id="copy-msg">העתקת ההודעה</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="fine">התהליך משולם מראש. אפשר לשנות מועד עד 24 שעות לפני המפגש ללא עלות. התנאים המלאים יישלחו עם ההרשמה.</p>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="band alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">שאלות נפוצות</span>
+        <h2>שאלות שהורים שואלים אותי</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>הילד שלי לא שחקן טוב במיוחד. זה מתאים לו?</summary>
+          <p>בהחלט. אני לא מחפש כישרון, אני עובד עם הילד מהנקודה שבה הוא נמצא. חלק מהילדים שאני מאמן לא משחקים בקבוצה בכלל — והאימון עוזר להם לבנות ביטחון ואהבה לתנועה.</p>
+        </details>
+        <details>
+          <summary>לאילו גילאים האימון מתאים?</summary>
+          <p>לילדים ולילדות בגילאי 6 עד 14, עם התאמה מלאה של התרגילים, השפה והכלים המנטליים לגיל הילד.</p>
+        </details>
+        <details>
+          <summary>איפה מתאמנים?</summary>
+          <p>במגרש כדורגל, וניתן גם לתאם אימון ליד הבית בתיאום מראש.</p>
+        </details>
+        <details>
+          <summary>איך בנוי מפגש וכמה זמן הוא נמשך?</summary>
+          <p>כל מפגש בנוי מארבעה חלקים קבועים: חימום וטכניקה, תרגול מנטלי, משחק ותרגילי הצלחה, ושיחת סיכום קצרה. משך המפגש מותאם לגיל הילד ונקבע יחד בשיחת ההיכרות.</p>
+        </details>
+        <details>
+          <summary>האם זה טיפול רגשי?</summary>
+          <p>לא. זהו אימון חינוכי וספורטיבי המשלב כלים מנטליים ורגשיים. אם אראה שהילד זקוק לליווי טיפולי מקצועי, אגיד לכם זאת בכנות.</p>
+        </details>
+        <details>
+          <summary>אפשר לשלם בתשלומים?</summary>
+          <p>כן, ניתן לפרוס לתשלומים (עד 12 תשלומים). את כל הפרטים המלאים נסגור יחד לאחר מפגש ההיכרות.</p>
+        </details>
+        <details>
+          <summary>מה אם צריך לשנות או לבטל מפגש?</summary>
+          <p>אפשר לשנות מועד עד 24 שעות לפני המפגש, בלי עלות.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final-band">
+    <div class="wrap">
+      <svg class="final-mark" viewBox="-8 -8 116 116" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="50" cy="50" r="38" stroke="currentColor"/>
+          <path d="M42 38L54 30V70" stroke="#F7941D"/>
+        </g>
+      </svg>
+      <h2>קובעים מפגש היכרות?</h2>
+      <p>שלחו לי הודעה קצרה בוואטסאפ ונמצא מועד שמתאים לכם. אני עונה עוד היום.</p>
+      <a class="btn" data-wa href="https://wa.me/972533434416">לקבוע מפגש היכרות בוואטסאפ</a>
+      <p class="tel">או בטלפון ישיר: <a href="tel:+972533434416" dir="ltr">053-3434416</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>XTRAONE · רן עזרא יצחק · אחוז אחד טוב יותר, בכל מפגש.</span>
+    <button type="button" class="coach-link-btn" id="toggle-coach-drawer">למאמן: צור קישור אישי להורה</button>
+  </div>
+  <div class="wrap">
+    <div class="coach-drawer" id="coach-drawer">
+      <h4>כלי לרן — יצירת קישור מותאם אישית לשליחה בוואטסאפ אחרי שיחה</h4>
+      <div class="row">
+        <input type="text" id="coach-child-input" placeholder="הקלד את שם הילד (לדוגמה: נועם)">
+        <button type="button" class="btn small" id="coach-copy-link">העתק קישור אישי</button>
+      </div>
+      <div class="out" id="coach-link-out"></div>
+    </div>
+  </div>
+</footer>
+
+<a class="dock" id="dock" data-wa href="https://wa.me/972533434416">לקבוע מפגש היכרות בוואטסאפ</a>
+
+<script>
+(() => {
+  const WA_BASE = 'https://wa.me/972533434416';
+  const MOMENTS = {
+    mistake: {
+      bh: 'טעות אחת — והילד מתפרק או נסגר',
+      bp: 'החמצה קטנה או מסירה לא מדויקת גורמת לכעס עצמי, בכי, או רצון לרדת מהמגרש ולהפסיק לנסות.',
+      bf: 'המשפט שעובר לו בראש: "אני גרוע בזה, עדיף שלא אנסה בכלל."',
+      ah: 'נשימה של 3 שניות — וחזרה מיד למשחק',
+      ap: 'הילד לומד לזהות את התסכול בגוף, לעצור רגע, לדבר לעצמו אחרת ולהישאר במשחק גם אחרי טעות.',
+      af: '<b>הכלי שנבנה במגרש:</b> איפוס מהיר (Reset) + דיבור פנימי מקדם שנשאר איתו גם בשיעורי בית ומבחנים.'
+    },
+    pressure: {
+      bh: 'לחץ משתק בדיוק ברגע האמת',
+      bp: 'באימון או בבית הוא יודע מצוין, אבל ברגע שיש קהל, משחק או מבחן — הלחץ עולה והביצוע יורד.',
+      bf: 'המשפט שעובר לו בראש: "מה אם אני אכשל וכולם יראו?"',
+      ah: 'יודע להרגיע את הגוף ולהתמקד בפעולה הבאה',
+      ap: 'דרך תרגול נשימה ועוגני מיקוד תחת תנועה, הילד לומד שמתח הוא דבר שאפשר לנהל — לא לפחד ממנו.',
+      af: '<b>הכלי שנבנה במגרש:</b> נשימת מיקוד לפני פעולה + חלוקה לצעד אחד קטן בכל פעם.'
+    },
+    giveup: {
+      bh: 'מוותר מהר כשמשהו לא הולך בניסיון הראשון',
+      bp: 'אם תרגיל או משימה דורשים קצת מאמץ, הוא מאבד סבלנות, אומר "משעמם לי" ופורש.',
+      bf: 'המשפט שעובר לו בראש: "אם לא הצלחתי ישר, סימן שזה לא בשבילי."',
+      ah: 'נהנה לראות שיפור קטן מפגש אחרי מפגש',
+      ap: 'בשיטת ה-1% בכל מפגש, הילד חווה בצורה מוחשית איך התמדה קצרה הופכת קושי להצלחה אמיתית.',
+      af: '<b>הכלי שנבנה במגרש:</b> מדרגות אתגר מדודות + חגיגת מאמץ ולא רק תוצאה.'
+    },
+    shy: {
+      bh: 'נשאר בצד ומתבייש לנסות מול אחרים',
+      bp: 'בקבוצה גדולה הוא פחות מקבל כדור, חושש לטעות מול ילדים אחרים ולאט-לאט מאבד ביטחון וחשק.',
+      bf: 'המשפט שעובר לו בראש: "עדיף שלא ישימו לב אליי."',
+      ah: 'מרחב אישי ובטוח שמחזיר לו את האומץ',
+      ap: 'באחד על אחד אין לחץ חברתי ואין ישיבה על הספסל. כל המפגש מוקדש לו, כדי שיבנה גב יציב מבפנים.',
+      af: '<b>הכלי שנבנה במגרש:</b> ליווי אישי בגובה העיניים שבונה תחושת מסוגלות לפני החזרה לקבוצה.'
+    }
+  };
+
+  const AGE_COPY = {
+    '6–8': {
+      title: 'הנאה, הצלחות קטנות וביטחון מול הכדור',
+      desc: 'בגילאי 6–8 המטרה היא ליצור חוויה חיובית, בטוחה ומעצימה — דרך משחקים שמפתחים קואורדינציה, אומץ לנסות ותחושת "אני יכול".',
+      pills: ['משחקי הצלחה', 'קואורדינציה ושליטה', 'אומץ לנסות בלי פחד']
+    },
+    '9–11': {
+      title: 'בניית ביטחון אמיתי וכלים לוויסות תסכול',
+      desc: 'בגילאי 9–11 אנחנו משלבים שיפור טכני מוחשי עם כלים פשוטים לנשימה, איפוס אחרי טעות ודיבור פנימי חיובי שעובדים גם בכיתה.',
+      pills: ['איפוס אחרי טעות', 'דיבור פנימי חיובי', 'שליטה וקבלת החלטות']
+    },
+    '12–14': {
+      title: 'עמידה בלחץ, ריכוז ומנהיגות עצמית',
+      desc: 'בגילאי 12–14 העבודה ממוקדת בחוסן מנטלי תחת לחץ, קבלת החלטות מהירה, משמעת עצמית וביטחון אישי על המגרש ומחוצה לו.',
+      pills: ['ניהול לחץ במשחק', 'ריכוז ומיקוד', 'אחריות ומנהיגות עצמית']
+    }
+  };
+
+  const QUIZ_WHY = {
+    10: 'בניית יסודות (10 מפגשים) — מצוין כדי להתחיל לראות שינוי ולבנות הרגלי אימון וביטחון בסיסי.',
+    15: 'תהליך התפתחות (15 מפגשים) — זה הזמן שלוקח לכלים להפוך לטבע, ולכן רוב ההורים בוחרים בו.',
+    20: 'תהליך עומק (20 מפגשים) — ליווי לאורך עונה, כולל מפגש הדרכה להורים במתנה וסיכום כתוב.'
+  };
+
+  const S = { name: '', age: '9–11', signs: [], plan: 'תהליך התפתחות (15 מפגשים)', planN: 15, pay: 'full' };
+
+  // Parse child name from ?name= or #name
+  try {
+    const q = new URLSearchParams(location.search).get('name');
+    const h = decodeURIComponent(location.hash.slice(1));
+    const n = (q || h || '').replace(/[-_]/g, ' ').trim();
+    if (n && n.length < 28 && !document.getElementById(n) && !/^[a-z]+$/.test(n)) S.name = n;
+  } catch (e) {}
+
+  const nameInput = document.getElementById('child-name');
+  const heroEyebrow = document.getElementById('hero-eyebrow');
+  const previewText = document.getElementById('wa-preview-text');
+
+  function buildMessage() {
+    const ageHeb = S.age.replace('–', ' עד ');
+    let t = 'היי רן, ' + (S.name ? `כאן ההורים של ${S.name}. ` : '');
+    t += `נשמח לקבוע מפגש היכרות (גילאי ${ageHeb}), ומתעניינים במסלול ${S.plan}.`;
+    if (S.signs.length) t += ` מה שמוכר לנו: ${S.signs.join(', ')}.`;
+    return t;
+  }
+
+  function syncAll() {
+    const text = buildMessage();
+    const href = WA_BASE + '?text=' + encodeURIComponent(text);
+    document.querySelectorAll('[data-wa]').forEach(a => {
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+    previewText.firstChild.textContent = text;
+
+    if (S.name) {
+      heroEyebrow.innerHTML = `<span class="dot"></span><span>דף אישי להורים של ${S.name} · XTRAONE</span>`;
+    } else {
+      heroEyebrow.innerHTML = `<span class="dot"></span><span>אימון כדורגל אישי 1 על 1 · גילאי <bdi class="ltr">6–14</bdi></span>`;
+    }
+
+    // Update live roadmap card
+    const ac = AGE_COPY[S.age];
+    document.getElementById('rl-tag').innerHTML =
+      `מיקוד מומלץ למפגש ההיכרות${S.name ? ' של ' + S.name : ''} · גילאי <bdi class="ltr">${S.age}</bdi>`;
+    document.getElementById('rl-title').textContent = S.signs.length
+      ? `סימנתם ${S.signs.length} נקודות — בדיוק עליהן נתחיל לעבוד`
+      : ac.title;
+    document.getElementById('rl-desc').textContent = S.signs.length
+      ? `${ac.desc} הנקודות שסימנתם כבר צורפו להודעה לרן כדי שיתכונן במיוחד למפגש ההיכרות.`
+      : ac.desc;
+
+    const pillars = new Set();
+    document.querySelectorAll('.sign-btn[aria-pressed="true"]').forEach(b => pillars.add('עמוד ' + b.dataset.pillar));
+    const pills = pillars.size ? [...pillars, ...ac.pills.slice(0, 2)] : ac.pills;
+    document.getElementById('rl-pills').innerHTML = pills.map(p => `<span>${p}</span>`).join('');
+  }
+
+  if (S.name) nameInput.value = S.name;
+  nameInput.addEventListener('input', () => {
+    S.name = nameInput.value.trim();
+    syncAll();
+  });
+
+  // Moment switcher (Before / After)
+  document.querySelectorAll('.moment-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.moment-tab').forEach(t => t.setAttribute('aria-selected', t === tab));
+      const m = MOMENTS[tab.dataset.moment];
+      document.getElementById('ba-before-h').textContent = m.bh;
+      document.getElementById('ba-before-p').textContent = m.bp;
+      document.getElementById('ba-before-f').textContent = m.bf;
+      document.getElementById('ba-after-h').textContent = m.ah;
+      document.getElementById('ba-after-p').textContent = m.ap;
+      document.getElementById('ba-after-f').innerHTML = m.af;
+    });
+  });
+
+  // Age pills
+  document.querySelectorAll('.age-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.age-pill').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      S.age = btn.dataset.age;
+      syncAll();
+    });
+  });
+
+  // Sign chips
+  document.querySelectorAll('.sign-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on);
+      S.signs = [...document.querySelectorAll('.sign-btn[aria-pressed="true"]')].map(x => x.textContent.trim());
+      syncAll();
+    });
+  });
+
+  // Interactive session flow
+  const setFlow = idx => {
+    document.querySelectorAll('.flow-bar i').forEach((el, i) => el.classList.toggle('active', i == idx));
+    document.querySelectorAll('.flow-item').forEach((el, i) => el.classList.toggle('active', i == idx));
+  };
+  document.querySelectorAll('[data-flow]').forEach(el => {
+    el.addEventListener('click', () => setFlow(el.dataset.flow));
+  });
+
+  // Pricing selection + quiz + payment toggle
+  const tiers = [...document.querySelectorAll('.tier')];
+  function choosePlan(n) {
+    S.planN = +n;
+    tiers.forEach(t => t.classList.toggle('chosen', +t.dataset.n === +n));
+    const active = tiers.find(t => +t.dataset.n === +n);
+    if (active) S.plan = `${active.dataset.name} (${n} מפגשים)`;
+    document.querySelectorAll('.quiz-opts button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rec === +n));
+    document.getElementById('quiz-rec').textContent = 'ההמלצה שלי: ' + QUIZ_WHY[n];
+    syncAll();
+  }
+  document.querySelectorAll('.quiz-opts button').forEach(b => b.addEventListener('click', () => choosePlan(b.dataset.rec)));
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+    choosePlan(b.dataset.pick);
+    document.querySelector('.wa-preview-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+
+  document.querySelectorAll('.pay-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pay-toggle button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      S.pay = btn.dataset.pay;
+      tiers.forEach(t => {
+        const pEl = t.querySelector('[data-price-el]');
+        const sEl = t.querySelector('[data-sub-el]');
+        const per = t.dataset.n == 10 ? 260 : t.dataset.n == 15 ? 230 : 210;
+        if (S.pay === 'monthly') {
+          pEl.innerHTML = `<small>~₪</small>${t.dataset.monthly}`;
+          sEl.innerHTML = `לחודש (ב-12 תשלומים) · סה״כ <bdi>₪${t.dataset.total}</bdi>`;
+        } else {
+          pEl.innerHTML = `<small>₪</small>${t.dataset.total}`;
+          sEl.innerHTML = `<bdi>₪${per}</bdi> למפגש`;
+        }
+      });
+    });
+  });
+
+  // Copy WhatsApp message
+  const copyBtn = document.getElementById('copy-msg');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(buildMessage());
+      copyBtn.textContent = '✓ ההודעה הועתקה';
+      setTimeout(() => copyBtn.textContent = 'העתקת ההודעה', 2200);
+    } catch (e) {}
+  });
+
+  // Field videos: autoplay on scroll unless reduced-motion or manually paused
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.shot video').forEach(v => {
+    const b = v.nextElementSibling;
+    let held = reduce;
+    const set = () => b.setAttribute('aria-pressed', !v.paused);
+    const go = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    v.addEventListener('play', set);
+    v.addEventListener('pause', set);
+    b.addEventListener('click', () => { if (v.paused) { held = false; go(); } else { held = true; v.pause(); } });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !held) go();
+      else if (!e.isIntersecting) v.pause();
+    }, { threshold: .5 }).observe(v);
+  });
+
+  // Mobile sticky dock
+  const dock = document.getElementById('dock');
+  new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting))
+    .observe(document.querySelector('.hero'));
+
+  // Coach link generator drawer
+  const drawer = document.getElementById('coach-drawer');
+  const toggleDrawer = document.getElementById('toggle-coach-drawer');
+  const coachInput = document.getElementById('coach-child-input');
+  const coachOut = document.getElementById('coach-link-out');
+  const coachCopy = document.getElementById('coach-copy-link');
+
+  toggleDrawer.addEventListener('click', () => drawer.classList.toggle('open'));
+  if (new URLSearchParams(location.search).get('coach') === '1') drawer.classList.add('open');
+
+  const updateCoachLink = () => {
+    const nm = coachInput.value.trim();
+    const base = location.href.split('#')[0].split('?')[0];
+    const url = nm ? `${base}#${encodeURIComponent(nm)}` : base;
+    coachOut.textContent = url;
+    return url;
+  };
+  coachInput.addEventListener('input', updateCoachLink);
+  coachCopy.addEventListener('click', async () => {
+    const url = updateCoachLink();
+    try {
+      await navigator.clipboard.writeText(url);
+      coachCopy.textContent = '✓ הקישור הועתק';
+      setTimeout(() => coachCopy.textContent = 'העתק קישור אישי', 2200);
+    } catch (e) {}
+  });
+
+  syncAll();
+})();
+</script>
+</body>
+</html>

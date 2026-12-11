@@ -1,0 +1,4 @@
+assets/Photos-1-001/
+*.DS_Store
+Thumbs.db
+__pycache__/

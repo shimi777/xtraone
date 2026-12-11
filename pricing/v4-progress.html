@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTRAONE · מחירון · מסלול התקדמות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111111;--muted:#5c5c57;--line:#E8E8E4;--orange:#F7941D;--orange-deep:#A65300;--tint:#FFF3E3;--paper:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#EEEEEA}
+  .page{width:540px;height:1140px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:Rubik,sans-serif;position:relative;overflow:hidden}
+  header{padding:26px 30px 0;display:flex;justify-content:space-between;align-items:center}
+  .logo{display:flex;align-items:center;font:700 26px/1 Rubik;letter-spacing:-.5px;direction:ltr}
+  .logo svg{width:21px;height:21px;margin:0 1px}
+  .tag{font-size:13.5px;color:var(--muted)}
+  h1{font:700 35px/1.18 Rubik;padding:26px 30px 0;letter-spacing:-.3px}
+  .lede{padding:10px 30px 0;font-size:16px;line-height:1.55;color:var(--muted);max-width:470px}
+
+  .chart{margin:18px 18px 0;position:relative}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart .note{position:absolute;top:6px;left:14px;font-size:11.5px;color:var(--muted)}
+
+  .start{margin:4px 30px 0;padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+  .start b{font-weight:700}
+  .start span{color:var(--muted);font-size:13.5px}
+
+  .tier{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:start;padding:16px 30px;border-bottom:1px solid var(--line);position:relative}
+  .dot{width:46px;height:46px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font:700 19px/1 Rubik}
+  .tier h3{font:700 20px/1.2 Rubik}
+  .tier .goal{font-size:14.5px;line-height:1.45;margin-top:4px}
+  .tier .goal em{font-style:normal;color:var(--muted)}
+  .tier .inc{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .amt{font:700 26px/1 Rubik;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap}
+  .amt small{font-size:.6em;margin-left:1px}
+  .per{font-size:12.5px;color:var(--muted);text-align:left;margin-top:4px}
+  .tier.star{background:var(--tint);border-right:5px solid var(--orange);padding-right:25px}
+  .tier.star .dot{background:var(--orange);border-color:var(--orange);color:#111}
+  .tier .pick{display:inline-block;margin-right:8px;font:500 12px/1 Rubik;color:var(--orange-deep);vertical-align:3px}
+
+  .coach{display:flex;gap:14px;align-items:center;padding:18px 30px 0}
+  .coach img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+  .coach p{font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .coach b{color:var(--ink)}
+
+  .cta{position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:#fff;padding:18px 30px}
+  .cta .line{display:flex;justify-content:space-between;align-items:center}
+  .cta b{font:700 19px Rubik}
+  .cta .tel{font:700 25px Rubik;direction:ltr;unicode-bidi:isolate;color:var(--orange)}
+  .cta .fine{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5}
+.logo svg{width:auto!important;height:30px!important;margin:0!important;transform:none!important;display:block}.tel{white-space:nowrap}</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo" role="img" aria-label="XTRAONE"><svg viewBox="-4 14 526.2 94" aria-hidden="true" focusable="false"><g transform="translate(0 16.65) scale(0.8820)"><g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" stroke="currentColor"/><path d="M42 38L54 30V70" style="stroke:var(--logo-accent,#F7941D)"/></g></g><g transform="translate(118.20 0)"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 46.5L46.5 93.5M46.5 46.5L6.5 93.5M73.5 28V82Q73.5 93.5 85.5 93.5H90.5M65.5 46.5H91.5M110.5 46.5V93.5M110.5 68Q110.5 46.5 134.5 46.5M200.5 70.0A23.5 23.5 0 1 0 153.5 70.0A23.5 23.5 0 1 0 200.5 70.0M200.5 46.5V93.5M285.5 46.5V93.5M285.5 93.5V70.0A21 23.5 0 0 1 327.5 70.0V93.5M347.5 70.0H393.5A23.5 23.5 0 1 0 386.5 87"/><path d="M266.5 70.0A23.5 23.5 0 1 0 219.5 70.0A23.5 23.5 0 1 0 266.5 70.0" style="stroke:var(--logo-accent,#F7941D)"/></g></g></svg></div>
+    <div class="tag">אחוז אחד טוב יותר.</div>
+  </header>
+  <h1>מה משתנה אצל הילד<br>אחרי 10, 15 ו-20 מפגשים</h1>
+  <p class="lede">אימון כדורגל אישי, אחד על אחד, שבונה ביטחון עצמי, כלים מנטליים וויסות רגשי. כל מפגש מוסיף אחוז אחד, וההתקדמות מצטברת.</p>
+
+  <div class="chart">
+    <span class="note">המחשה של תהליך טיפוסי</span>
+    <!-- RTL timeline: session 0 on the right, 20 on the left -->
+    <svg viewBox="0 0 504 250" font-family="Rubik">
+      <g stroke="#E8E8E4" stroke-width="1">
+        <line x1="20" y1="200" x2="484" y2="200"/>
+        <line x1="20" y1="140" x2="484" y2="140" stroke-dasharray="3 5"/>
+        <line x1="20" y1="80" x2="484" y2="80" stroke-dasharray="3 5"/>
+      </g>
+      <!-- milestones at sessions 10 (x=252), 15 (x=136), 20 (x=20+?) -->
+      <g stroke="#111111" stroke-width="1" stroke-dasharray="2 4" opacity=".5">
+        <line x1="252" y1="200" x2="252" y2="122"/>
+        <line x1="136" y1="200" x2="136" y2="76"/>
+        <line x1="36" y1="200" x2="36" y2="46"/>
+      </g>
+      <path d="M484 196 C 420 192, 330 168, 252 124 S 120 70, 36 46 L36 200 L484 200 Z" fill="#F7941D" opacity=".12"/>
+      <path d="M484 196 C 420 192, 330 168, 252 124 S 120 70, 36 46" fill="none" stroke="#F7941D" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="484" cy="196" r="6" fill="#fff" stroke="#111111" stroke-width="2.5"/>
+      <circle cx="252" cy="124" r="8" fill="#fff" stroke="#111111" stroke-width="3"/>
+      <circle cx="136" cy="78" r="11" fill="#F7941D" stroke="#fff" stroke-width="3"/>
+      <circle cx="36" cy="46" r="8" fill="#fff" stroke="#111111" stroke-width="3"/>
+      <g font-size="13" fill="#111111" text-anchor="middle" font-weight="700">
+        <text x="484" y="222">היכרות</text>
+        <text x="252" y="222">10</text>
+        <text x="136" y="222">15</text>
+        <text x="36" y="222">20</text>
+      </g>
+      <text x="252" y="242" font-size="12" fill="#5c5c57" text-anchor="middle">מספר מפגשים</text>
+      <text x="300" y="110" font-size="12.5" fill="#5c5c57" text-anchor="middle">ביטחון וכלים</text>
+    </svg>
+  </div>
+
+  <div class="start"><b>נקודת ההתחלה: מפגש היכרות <bdi>₪250</bdi></b><span>הסכום מקוזז מכל תהליך</span></div>
+
+  <div class="tier">
+    <div class="dot">10</div>
+    <div>
+      <h3>בניית יסודות</h3>
+      <p class="goal"><em>המטרה בשלב הזה:</em> הילד מגיע לאימון בשמחה ומנסה בלי פחד לטעות.</p>
+      <p class="inc">כולל שיחת סיכום עם ההורים</p>
+    </div>
+    <div><div class="amt"><small>₪</small>2,600</div><div class="per"><bdi>₪260</bdi> למפגש</div></div>
+  </div>
+
+  <div class="tier star">
+    <div class="dot">15</div>
+    <div>
+      <h3>תהליך התפתחות<span class="pick">הכי נבחר</span></h3>
+      <p class="goal"><em>המטרה בשלב הזה:</em> הילד משתמש לבד בכלים מנטליים, במשחק, בכיתה ובבית.</p>
+      <p class="inc">כולל שיחת עדכון באמצע ושיחת סיכום</p>
+    </div>
+    <div><div class="amt"><small>₪</small>3,450</div><div class="per"><bdi>₪230</bdi> למפגש</div></div>
+  </div>
+
+  <div class="tier">
+    <div class="dot">20</div>
+    <div>
+      <h3>תהליך עומק</h3>
+      <p class="goal"><em>המטרה בשלב הזה:</em> יציבות רגשית גם תחת לחץ, והרגלים שנשארים.</p>
+      <p class="inc">כולל מפגש הדרכה להורים במתנה וסיכום כתוב</p>
+    </div>
+    <div><div class="amt"><small>₪</small>4,200</div><div class="per"><bdi>₪210</bdi> למפגש</div></div>
+  </div>
+
+  <div class="coach">
+    <img src="../assets/ran_face.jpg" alt="רן עזרא יצחק">
+    <p><b>רן עזרא יצחק.</b> תואר ראשון בחינוך עם התמחות בספורט, מאמן מוסמך UEFA C, ומעל 5 שנות ניסיון באימון ילדים ונוער.</p>
+  </div>
+
+  <div class="cta">
+    <div class="line"><b>בחרתם מסלול? שלחו לרן בוואטסאפ</b><span class="tel">053-3434416</span></div>
+    <p class="fine">אפשר לפרוס עד 12 תשלומים. התהליך משולם מראש, ואפשר לשנות מועד עד 24 שעות לפני המפגש.</p>
+  </div>
+</div>
+</body>
+</html>
