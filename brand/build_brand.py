@@ -13,8 +13,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 HERE = Path(__file__).parent
-PHONE = "053-3434416"
-WA_BASE = "https://wa.me/972533434416"
+PHONE = "053-3343416"
+WA_BASE = "https://wa.me/972533343416"
 WA = WA_BASE + "?text=" + quote("היי רן, אשמח לקבוע מפגש היכרות")
 
 BALL = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7941D"/><path d="M12 6.8l4.2 3-1.6 5h-5.2l-1.6-5z" fill="currentColor"/><path d="M12 1v5.8M16.2 9.8l5.6-1.6M14.6 14.8l3.4 5M9.4 14.8l-3.4 5M7.8 9.8L2.2 8.2" stroke="currentColor" stroke-width="1.3"/></symbol></svg>"""
@@ -188,7 +188,7 @@ def sections(t):
   <h2>{t.get('final_title', 'קובעים מפגש היכרות?')}</h2>
   <p>שלחו לי הודעה ונמצא מועד שמתאים לכם. אני עונה עוד היום.</p>
   <a class="btn" data-wa href="{WA}">לקבוע מפגש היכרות בוואטסאפ</a>
-  <p class="tel">או בטלפון: <a href="tel:+972533434416" dir="ltr">{PHONE}</a></p>
+  <p class="tel">או בטלפון: <a href="tel:+972533343416" dir="ltr">{PHONE}</a></p>
 </div></section>
 </main>
 <footer><div class="wrap">{LOGO}<span>אחוז אחד טוב יותר, בכל מפגש.</span></div></footer>

@@ -17,7 +17,7 @@ for d in (SVG, APPS, ONE / "img"):
     d.mkdir(parents=True, exist_ok=True)
 
 TINT = "#FFF3E3"
-PHONE = "053-3434416"
+PHONE = "053-3343416"
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">'
 
 
